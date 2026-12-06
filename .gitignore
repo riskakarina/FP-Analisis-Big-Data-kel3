@@ -9,3 +9,5 @@ data/raw/harga/cache/
 data/warehouse/*.db
 # file besar (~50 MB), dibuat ulang dengan etl/transform.py
 data/processed/mart_harga_pangan.csv
+# hasil quality gate per run (dibuat otomatis oleh Airflow)
+data/processed/quality_gate_last_run.json

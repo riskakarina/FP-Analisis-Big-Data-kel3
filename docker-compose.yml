@@ -38,5 +38,39 @@ services:
       - ./:/app                # hasil (data/processed, data/raw) tertulis kembali ke laptop
     command: python etl/run_pipeline.py --skip-harga
 
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/airflow/Dockerfile
+    container_name: pangan_airflow
+    profiles: ["airflow"]      # hanya jalan kalau dipanggil: docker compose --profile airflow up -d
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    command: standalone        # api-server + scheduler + dag-processor dalam satu container
+    ports:
+      - "${AIRFLOW_PORT:-8080}:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Jakarta
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"   # jadwal langsung aktif, tanpa perlu di-unpause manual
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/db/airflow.db   # metadata Airflow
+      AIRFLOW__API_AUTH__JWT_SECRET: pangan-lokal-ganti-bila-dipublikasikan
+      # Hanya untuk penggunaan lokal: semua pengunjung = admin (tanpa login). Hapus baris ini jika dibuka ke jaringan.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      PANGAN_PROJECT_DIR: /opt/airflow/project
+      PANGAN_PYTHON: /opt/etl-venv/bin/python
+      POSTGRES_HOST: db        # di dalam jaringan Docker, database bernama "db"
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-pangan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pangan_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-pangan}
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./:/opt/airflow/project   # kode & data proyek (hasil tertulis kembali ke laptop)
+      - airflow_db:/opt/airflow/db
+
 volumes:
   pgdata:
+  airflow_db:

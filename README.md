@@ -49,6 +49,9 @@ standardisasi, handling missing value, normalisasi, join) → *(tahap lanjutan o
 ├── Dockerfile               # image untuk container ETL
 ├── .env.example             # contoh konfigurasi database (salin jadi .env)
 ├── db/init.sql              # membuat schema raw & clean saat database pertama dibuat
+├── dags/
+│   └── pangan_batch_pipeline.py   # DAG Airflow: jadwal otomatis harian (batch)
+├── docker/airflow/Dockerfile      # image Airflow + virtualenv untuk kode ETL
 ├── etl/
 │   ├── config.py            # parameter terpusat (periode, komoditas, path, koneksi DB)
 │   ├── db.py                # koneksi PostgreSQL
@@ -58,6 +61,7 @@ standardisasi, handling missing value, normalisasi, join) → *(tahap lanjutan o
 │   ├── extract_geo.py       # EXTRACT: GeoJSON provinsi
 │   ├── load_raw.py          # LOAD: semua data mentah -> PostgreSQL schema raw
 │   ├── transform.py         # TRANSFORM: raw.* -> clean.*
+│   ├── quality_gate.py      # pemeriksaan kualitas otomatis (tugas terakhir DAG)
 │   └── run_pipeline.py      # menjalankan semua tahap berurutan
 ├── data/
 │   ├── raw/                 # hasil extract (CSV harga ikut di repo; cache/ tidak)
@@ -113,6 +117,31 @@ engine = create_engine("postgresql+psycopg2://pangan:pangan_pw@localhost:5432/pa
 df = pd.read_sql("SELECT * FROM clean.mart_harga_pangan", engine, parse_dates=["tanggal"])
 ```
 Tanpa Docker, bisa membaca CSV di `data/processed/` (lihat catatan nomor 5 di bawah).
+
+## Penjadwalan otomatis (Airflow)
+
+Pipeline tetap **batch**, tetapi dijalankan otomatis oleh Apache Airflow (DAG `pangan_batch_pipeline`):
+pada **hari kerja pukul 15:00 WIB** (PIHPS memperbarui data sekali sehari sekitar 13:00 WIB) data PIHPS tahun berjalan ditarik ulang, raw storage di-refresh, transform dijalankan,
+lalu `quality_gate` memeriksa hasilnya. Tiap run bersifat *full refresh* (idempotent), jadi aman diulang.
+
+```
+hapus_cache_tahun_berjalan -> extract_harga ─┐
+                              extract_kalender ─┼-> load_raw -> transform -> quality_gate
+                              extract_geo ──────┘
+```
+
+```bash
+# (setelah docker compose up -d db dan file .env siap)
+docker compose --profile airflow up -d --build airflow     # build pertama ±5-10 menit
+# buka UI: http://localhost:8080  (port diatur AIRFLOW_PORT di .env)
+```
+- Di UI, pilih DAG `pangan_batch_pipeline`, lalu tombol **Trigger** untuk menjalankan sekarang (tanpa menunggu jam 15:00).
+- Jadwal hanya berjalan selama Docker Desktop menyala dan laptop tidak tidur.
+- Log tiap tugas bisa dibaca di UI. Hasil pemeriksaan kualitas terakhir: `data/processed/quality_gate_last_run.json`.
+- `quality_gate` membuat run **gagal** jika ada duplikat, harga kosong/≤0, kolom kunci kosong, atau jumlah komoditas tidak sesuai.
+- Hentikan: `docker compose --profile airflow down`.
+- Mode UI tanpa login (`SIMPLE_AUTH_MANAGER_ALL_ADMINS`) hanya untuk penggunaan lokal; hapus baris itu di `docker-compose.yml` jika dibuka ke jaringan.
+- Batas periode di `etl/config.py` (`END_DATE`, `YEARS`) masih sampai akhir 2026; perpanjang jika proyek berlanjut ke 2027.
 
 ## Raw data storage (PostgreSQL, schema `raw`)
 
