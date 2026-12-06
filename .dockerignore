@@ -1,0 +1,5 @@
+.git
+data/raw/harga/cache
+__pycache__
+.DS_Store
+.env

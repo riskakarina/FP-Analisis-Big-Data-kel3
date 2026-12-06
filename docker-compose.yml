@@ -1,0 +1,42 @@
+# PostgreSQL untuk Raw data storage + hasil transform, dan container ETL.
+#   docker compose up -d db                                  # nyalakan database
+#   docker compose run --rm etl python etl/run_pipeline.py --skip-harga
+services:
+  db:
+    image: postgres:16
+    container_name: pangan_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pangan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pangan_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-pangan}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pangan} -d ${POSTGRES_DB:-pangan}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  etl:
+    build: .
+    container_name: pangan_etl
+    profiles: ["etl"]          # hanya jalan kalau dipanggil: docker compose run --rm etl ...
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: db        # di dalam jaringan Docker, database bernama "db"
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-pangan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pangan_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-pangan}
+    volumes:
+      - ./:/app                # hasil (data/processed, data/raw) tertulis kembali ke laptop
+    command: python etl/run_pipeline.py --skip-harga
+
+volumes:
+  pgdata:

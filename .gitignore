@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env
+# cache hasil scraping per-chunk (bisa dibuat ulang)
+data/raw/harga/cache/
+# database SQLite lama (tidak dipakai lagi)
+data/warehouse/*.db
+# file besar (~50 MB), dibuat ulang dengan etl/transform.py
+data/processed/mart_harga_pangan.csv

@@ -1,0 +1,29 @@
+{
+  "raw_rows": 179375,
+  "harga_tidak_valid_jadi_null": 0,
+  "duplikat_dibuang": 0,
+  "persen_kosong_hari_kerja_sebelum_imputasi": 0.91,
+  "jumlah_per_jenis_data": {
+    "asli": 177740,
+    "imputasi_akhir_pekan": 71400,
+    "imputasi_hari_kerja": 1635
+  },
+  "harga_masih_kosong": 0,
+  "tahun_tanpa_data_kalender": [],
+  "provinsi_harga_tanpa_geometri": [],
+  "provinsi_geometri_tanpa_harga": [
+    "Papua Barat Daya",
+    "Papua Pegunungan",
+    "Papua Selatan",
+    "Papua Tengah"
+  ],
+  "mart_rows": 250775,
+  "tanggal_min": "2023-01-02",
+  "tanggal_max": "2026-12-04",
+  "null_per_kolom_mart": {
+    "harga_asli": 73035,
+    "perubahan_harian_pct": 73210,
+    "geo_id": 7165,
+    "kode_prov": 7165
+  }
+}
