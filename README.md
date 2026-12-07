@@ -26,7 +26,8 @@ standardisasi, handling missing value, normalisasi, join) → *(tahap lanjutan o
 | Raw data storage (PostgreSQL) | Selesai | Inessa | schema `raw` |
 | Transform | Selesai | Inessa | schema `clean`, `data/processed/` |
 | Feature engineering | Belum | Kiranna Indy | *(mis. schema `features`)* |
-| Load (tahap setelah feature engineering) | Belum | Kiranna Indy | *(isi: tujuan penyimpanan akhir)* |
+| Pemodelan| Belum | Kiranna Indy | *prediksi, clustering, peringkat wilayah dan komoditas, peringatan dini* |
+| Load | Belum | Kiranna Indy | *(isi: tujuan penyimpanan akhir)* |
 | Quality check | Belum | Kiranna Indy | *(mis. `quality_report_fe.json`)* |
 | Dashboard Streamlit | Belum | Riska Karina | *(mis. folder `app/`)* |
 
