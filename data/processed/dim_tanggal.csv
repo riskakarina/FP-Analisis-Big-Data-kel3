@@ -1432,3 +1432,10 @@ tanggal,tahun,bulan,hari_dalam_bulan,minggu_ke,nama_hari,is_weekend,is_libur_nas
 2026-12-02,2026,12,2,49,Rabu,False,False,False,,False,False,23.0,99.0
 2026-12-03,2026,12,3,49,Kamis,False,False,False,,False,False,22.0,100.0
 2026-12-04,2026,12,4,49,Jumat,False,False,False,,False,False,21.0,101.0
+2026-12-05,2026,12,5,49,Sabtu,True,False,False,,False,True,20.0,102.0
+2026-12-06,2026,12,6,49,Minggu,True,False,False,,False,True,19.0,103.0
+2026-12-07,2026,12,7,50,Senin,False,False,False,,False,False,18.0,104.0
+2026-12-08,2026,12,8,50,Selasa,False,False,False,,False,False,17.0,105.0
+2026-12-09,2026,12,9,50,Rabu,False,False,False,,False,False,16.0,106.0
+2026-12-10,2026,12,10,50,Kamis,False,False,False,,False,False,15.0,107.0
+2026-12-11,2026,12,11,50,Jumat,False,False,False,,False,False,14.0,108.0
