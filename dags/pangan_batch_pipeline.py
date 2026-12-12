@@ -1,11 +1,17 @@
 """DAG Airflow: ETL batch harga pangan (jadwal hari kerja 15:00 WIB).
 
 Alur:  hapus_cache_tahun_berjalan -> extract_harga ─┐
-                                     extract_kalender ─┼-> load_raw -> transform -> quality_gate
-                                     extract_geo ──────┘
+                                     extract_kalender ─┼-> load_raw -> transform -> quality_gate -> feature_engineering
+                                     extract_geo ──────┘                                                   |
+                                                         quality_check <- load_serving <- modelling <------┘
+
+Sesuai arsitektur pipeline (PPT): Extract -> Raw storage -> Transform -> Feature engineering -> Modelling -> Load -> Quality check
+-> aplikasi Streamlit.
 
 Tiap run = satu batch: data PIHPS tahun berjalan ditarik ulang, raw storage (PostgreSQL schema `raw`)
-di-refresh penuh, lalu transform membangun ulang schema `clean`. Aman dijalankan berulang (idempotent).
+di-refresh penuh, lalu transform membangun ulang schema `clean`, feature engineering membangun schema `features`,
+pemodelan (modelling_01..05) menulis schema `modelling`, load_serving menulis schema `serving` + paket CSV data/serving/,
+dan quality_check mengaudit hasil akhir itu. Aman dijalankan berulang (idempotent, full refresh).
 """
 from __future__ import annotations
 
@@ -27,7 +33,7 @@ def run(task_id: str, command: str, **kwargs) -> BashOperator:
 
 with DAG(
     dag_id="pangan_batch_pipeline",
-    description="ETL batch harga pangan PIHPS: extract -> raw storage -> transform -> quality gate",
+    description="Batch harga pangan PIHPS: extract -> raw storage -> transform -> quality gate -> feature engineering -> modelling -> load serving -> quality check",
     start_date=pendulum.datetime(2026, 12, 1, tz=TZ),
     # PIHPS memperbarui data sekali sehari ±13:00 WIB dan hanya mencatat hari kerja (Sen-Jum),
     # jadi dijalankan 15:00 WIB (jeda 2 jam) pada hari kerja saja.
@@ -51,6 +57,27 @@ with DAG(
     load_raw = run("load_raw", f"{PY} etl/load_raw.py")
     transform = run("transform", f"{PY} etl/transform.py", execution_timeout=timedelta(minutes=30))
     quality_gate = run("quality_gate", f"{PY} etl/quality_gate.py", retries=0)
+    # Fitur untuk pemodelan (schema `features` + CSV). Gagal jika pemeriksaan kualitas fitur tidak lolos.
+    feature_engineering = run(
+        "feature_engineering", f"{PY} etl/feature_engineering.py", execution_timeout=timedelta(minutes=30)
+    )
+
+    # Pemodelan 01..05 berurutan (forecasting, ranking, clustering, outlier, alert). Berhenti jika satu tahap gagal.
+    # Tanpa --dari-csv: membaca schema `features` dan menulis schema `modelling` + CSV di data/processed/.
+    modelling = run(
+        "modelling", f"{PY} etl/run_modelling.py", execution_timeout=timedelta(minutes=30)
+    )
+    # Load (serving layer): schema `serving` di PostgreSQL + paket CSV data/serving/ untuk dashboard Streamlit.
+    # Tabel dibangun di schema sementara lalu ditukar dalam satu transaksi, jadi aplikasi tidak pernah melihat data setengah jadi.
+    load_serving = run(
+        "load_serving", f"{PY} etl/load_serving.py", execution_timeout=timedelta(minutes=30)
+    )
+    # Quality check akhir atas data serving (kelengkapan, validitas, kesegaran, konsistensi, rekonsiliasi hulu, kewajaran, kontrak
+    # aplikasi). Gagal jika ada pemeriksaan KRITIS yang tidak lolos. retries=0: kegagalan data tidak hilang kalau diulang.
+    quality_check = run(
+        "quality_check", f"{PY} etl/quality_check.py", retries=0, execution_timeout=timedelta(minutes=15)
+    )
 
     hapus_cache >> extract_harga
-    [extract_harga, extract_kalender, extract_geo] >> load_raw >> transform >> quality_gate
+    [extract_harga, extract_kalender, extract_geo] >> load_raw >> transform >> quality_gate >> feature_engineering
+    feature_engineering >> modelling >> load_serving >> quality_check
