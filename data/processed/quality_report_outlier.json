@@ -1,0 +1,38 @@
+{
+  "train_end": "2025-12-31",
+  "tanggal_terakhir": "2026-12-11",
+  "pengali_iqr": 1.5,
+  "batas_atas_tau_pct": {
+    "cat_1": 0.769,
+    "cat_4": 2.525,
+    "cat_5": 11.851,
+    "cat_6": 3.993,
+    "cat_7": 25.97
+  },
+  "jumlah_episode": 2605,
+  "jumlah_hari_lonjakan": 11218,
+  "seri_melonjak_terakhir": 14,
+  "pemeriksaan_kritis": {
+    "setiap komoditas punya batas atas > 0": true,
+    "batas atas > Q3 (batas tidak berada di dalam kotak IQR)": true,
+    "batas bawah < Q1": true,
+    "setiap seri (komoditas, provinsi) tepat satu baris status": true,
+    "tanggal status = tanggal data terakhir tiap seri": true,
+    "jumlah awal episode = jumlah baris episode": true,
+    "tiap episode: tanggal awal <= puncak <= akhir": true,
+    "puncak tiap episode >= batas atas (puncak_per_batas >= 1)": true,
+    "tidak ada lonjakan pada hari berharga diimputasi": true,
+    "jumlah baris ringkasan = jumlah komoditas": true,
+    "lift hari besar tidak negatif": true,
+    "batas hitung ulang = features.ambang_lonjakan": true,
+    "penanda lonjakan = features.is_lonjakan": true
+  },
+  "peringatan": {
+    "komoditas dengan porsi lonjakan uji > 2x porsi latih (batas mungkin usang)": 0,
+    "komoditas dengan porsi lonjakan uji < 0,5x porsi latih (batas mungkin terlalu longgar)": 2,
+    "episode dicurigai salah catat": 9,
+    "episode setelah harga beku panjang (kemungkinan harga 'mencair')": 105,
+    "seri yang sedang berlonjak pada tanggal terakhir": 14,
+    "seri dengan harga terakhir diimputasi atau beku": 55
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "dimuat_pada": "2026-12-12T12:06:55",
+  "sumber_pembacaan": "postgresql",
+  "schema_database": "serving",
+  "tanggal_data_terakhir": "2026-12-11",
+  "tanggal_asal_prakiraan": "2026-12-11",
+  "ukuran_paket_mb": 38.35,
+  "tabel": {
+    "info_pembaruan": {
+      "baris": 1,
+      "kolom": 7,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "kunci"
+      ],
+      "deskripsi": "Satu baris: kapan data dan prakiraan terakhir, kapan dimuat (untuk label 'data per ...')",
+      "sumber": "(dihitung saat memuat)"
+    },
+    "katalog_tabel": {
+      "baris": 23,
+      "kolom": 6,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "tabel"
+      ],
+      "deskripsi": "Kamus tabel serving: deskripsi, sumber, kunci, jumlah baris dan kolom",
+      "sumber": "(dihitung saat memuat)"
+    },
+    "dim_komoditas": {
+      "baris": 5,
+      "kolom": 4,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "komoditas_id"
+      ],
+      "deskripsi": "Daftar komoditas (nama, kategori, satuan)",
+      "sumber": "clean.dim_komoditas"
+    },
+    "dim_provinsi": {
+      "baris": 38,
+      "kolom": 5,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "provinsi"
+      ],
+      "deskripsi": "Daftar provinsi dengan geo_id dan kode_prov untuk menghubungkan ke peta",
+      "sumber": "clean.dim_provinsi"
+    },
+    "peta_provinsi": {
+      "baris": 38,
+      "kolom": 4,
+      "ukuran_csv_mb": 0.07,
+      "kunci": [
+        "geo_id"
+      ],
+      "deskripsi": "Batas provinsi (GeoJSON per baris); versi FeatureCollection ada di peta_provinsi.geojson",
+      "sumber": "raw.raw_geo_provinsi"
+    },
+    "kalender": {
+      "baris": 1461,
+      "kolom": 22,
+      "ukuran_csv_mb": 0.18,
+      "kunci": [
+        "tanggal"
+      ],
+      "deskripsi": "Kalender hari libur dan jendela menjelang hari besar per tanggal (termasuk beberapa hari ke depan)",
+      "sumber": "features.fitur_kalender"
+    },
+    "harga_harian": {
+      "baris": 180250,
+      "kolom": 12,
+      "ukuran_csv_mb": 22.89,
+      "kunci": [
+        "komoditas_id",
+        "provinsi",
+        "tanggal"
+      ],
+      "deskripsi": "Deret harga hari kerja per komoditas x provinsi (+ Nasional) untuk grafik tren",
+      "sumber": "features.fitur_harga"
+    },
+    "komoditas_terkini": {
+      "baris": 5,
+      "kolom": 51,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "komoditas_id"
+      ],
+      "deskripsi": "Kartu ringkasan per komoditas pada tanggal data terakhir: harga nasional, perubahan % dan Rp + arah, peringkat naik/turun/bergejolak, status peringatan, model, batas lonjakan",
+      "sumber": "modelling: ranking_komoditas, alert_ringkasan, forecast_model_terpilih, outlier_ambang, outlier_ringkasan"
+    },
+    "wilayah_terkini": {
+      "baris": 170,
+      "kolom": 44,
+      "ukuran_csv_mb": 0.08,
+      "kunci": [
+        "komoditas_id",
+        "provinsi"
+      ],
+      "deskripsi": "Satu baris per komoditas x provinsi: harga, kelas_harga 1-5 (warna peta), peringkat termahal/termurah/naik/turun/bergejolak, perubahan % dan Rp, status_data, status Normal/Waspada/Siaga, klaster, geo_id",
+      "sumber": "modelling: ranking_wilayah_komoditas, alert_status, cluster_provinsi, cluster_ringkasan + clean.dim_provinsi"
+    },
+    "prakiraan": {
+      "baris": 10500,
+      "kolom": 13,
+      "ukuran_csv_mb": 1.44,
+      "kunci": [
+        "komoditas_id",
+        "provinsi",
+        "model",
+        "horizon"
+      ],
+      "deskripsi": "Prakiraan 10 hari kerja semua model (rentang 80%); is_model_terpilih menandai model rekomendasi per komoditas",
+      "sumber": "modelling.forecast_prediksi"
+    },
+    "katalog_model": {
+      "baris": 6,
+      "kolom": 5,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "model"
+      ],
+      "deskripsi": "Daftar model prakiraan: nama tampilan, jenis, dan penjelasan singkat untuk pilihan di aplikasi",
+      "sumber": "(dibuat saat memuat; sesuai modelling_01_forecasting)"
+    },
+    "akurasi_model": {
+      "baris": 10800,
+      "kolom": 11,
+      "ukuran_csv_mb": 1.39,
+      "kunci": [
+        "komoditas_id",
+        "provinsi",
+        "model",
+        "horizon"
+      ],
+      "deskripsi": "MAE, RMSE, MAPE dan skill terhadap Naive pada masa uji",
+      "sumber": "modelling.forecast_metrik"
+    },
+    "status_peringatan": {
+      "baris": 175,
+      "kolom": 38,
+      "ukuran_csv_mb": 0.08,
+      "kunci": [
+        "komoditas_id",
+        "provinsi"
+      ],
+      "deskripsi": "Status peringatan dini (Normal/Waspada/Siaga) per seri, dengan alasan dan bukti",
+      "sumber": "modelling.alert_status"
+    },
+    "ringkasan_peringatan": {
+      "baris": 6,
+      "kolom": 15,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "komoditas"
+      ],
+      "deskripsi": "Jumlah provinsi Normal/Waspada/Siaga per komoditas (+ baris semua komoditas)",
+      "sumber": "modelling.alert_ringkasan"
+    },
+    "lonjakan_ambang": {
+      "baris": 5,
+      "kolom": 17,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "komoditas_id"
+      ],
+      "deskripsi": "Batas lonjakan IQR (tau) per komoditas dan perbandingan laju lonjakan latih vs uji",
+      "sumber": "modelling.outlier_ambang"
+    },
+    "lonjakan_episode": {
+      "baris": 2605,
+      "kolom": 20,
+      "ukuran_csv_mb": 0.45,
+      "kunci": [
+        "komoditas_id",
+        "provinsi",
+        "tanggal_awal"
+      ],
+      "deskripsi": "Semua episode lonjakan historis per komoditas x provinsi",
+      "sumber": "modelling.outlier_episode"
+    },
+    "efek_hari_besar": {
+      "baris": 25,
+      "kolom": 12,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "komoditas_id",
+        "hari_besar"
+      ],
+      "deskripsi": "Peluang awal lonjakan di dalam vs di luar jendela menjelang hari besar",
+      "sumber": "modelling.outlier_hari_besar"
+    },
+    "klaster_provinsi": {
+      "baris": 170,
+      "kolom": 21,
+      "ukuran_csv_mb": 0.05,
+      "kunci": [
+        "k",
+        "provinsi"
+      ],
+      "deskripsi": "Klaster K-Means (utama) dan hierarki tiap provinsi beserta fitur dan silhouette",
+      "sumber": "modelling.cluster_provinsi"
+    },
+    "klaster_profil": {
+      "baris": 100,
+      "kolom": 9,
+      "ukuran_csv_mb": 0.01,
+      "kunci": [
+        "k",
+        "klaster",
+        "komoditas"
+      ],
+      "deskripsi": "Profil harga rata-rata tiap klaster per komoditas (pusat klaster)",
+      "sumber": "modelling.cluster_profil"
+    },
+    "klaster_ringkasan": {
+      "baris": 20,
+      "kolom": 11,
+      "ukuran_csv_mb": 0.01,
+      "kunci": [
+        "k",
+        "klaster"
+      ],
+      "deskripsi": "Label, anggota, dan ciri pembeda tiap klaster",
+      "sumber": "modelling.cluster_ringkasan"
+    },
+    "klaster_evaluasi": {
+      "baris": 5,
+      "kolom": 9,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "k"
+      ],
+      "deskripsi": "Silhouette dan Davies-Bouldin untuk tiap jumlah klaster yang dicoba",
+      "sumber": "modelling.cluster_evaluasi"
+    },
+    "klaster_dendrogram": {
+      "baris": 33,
+      "kolom": 8,
+      "ukuran_csv_mb": 0.0,
+      "kunci": [
+        "langkah"
+      ],
+      "deskripsi": "Matriks linkage hierarki (Ward) untuk menggambar dendrogram",
+      "sumber": "modelling.cluster_dendrogram"
+    },
+    "backtest": {
+      "baris": 83825,
+      "kolom": 12,
+      "ukuran_csv_mb": 11.61,
+      "kunci": [
+        "komoditas_id",
+        "provinsi",
+        "horizon",
+        "tanggal_asal"
+      ],
+      "deskripsi": "Prediksi vs aktual pada masa uji, semua model dalam format lebar (kolom prediksi_<model>), horizon 5 dan 10",
+      "sumber": "modelling.forecast_backtest"
+    }
+  },
+  "berkas_lain": [
+    "peta_provinsi.geojson",
+    "load_manifest.json"
+  ]
+}

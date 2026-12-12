@@ -1,0 +1,59 @@
+{
+  "tanggal_asal_prakiraan": "2026-12-11",
+  "tanggal_status_lonjakan": "2026-12-11",
+  "hari_beruntun": 3,
+  "jendela_lonjakan": "5_hari",
+  "jumlah_seri": 175,
+  "jumlah_status": {
+    "Normal": 146,
+    "Waspada": 27,
+    "Siaga": 2
+  },
+  "status_per_komoditas": {
+    "cat_1": {
+      "normal": 25,
+      "waspada": 7,
+      "siaga": 2
+    },
+    "cat_4": {
+      "normal": 20,
+      "waspada": 14,
+      "siaga": 0
+    },
+    "cat_5": {
+      "normal": 33,
+      "waspada": 1,
+      "siaga": 0
+    },
+    "cat_6": {
+      "normal": 29,
+      "waspada": 5,
+      "siaga": 0
+    },
+    "cat_7": {
+      "normal": 34,
+      "waspada": 0,
+      "siaga": 0
+    }
+  },
+  "pemeriksaan_kritis": {
+    "satu baris per seri (komoditas x provinsi) dan tanpa duplikat": true,
+    "seri sama dengan modelling_04 dan prakiraan modelling_01": true,
+    "tanggal asal prakiraan = tanggal status lonjakan (01 dan 04 dari data yang sama)": true,
+    "prakiraan model terpilih lengkap h=1..H dan > 0 untuk semua seri": true,
+    "batas tau sama dengan outlier_ambang (modelling_04)": true,
+    "model di status = forecast_model_terpilih": true,
+    "status hanya Normal / Waspada / Siaga": true,
+    "Siaga <=> prakiraan melewati batas >= hari berturut-turut": true,
+    "Waspada hanya jika ada lonjakan dan tidak Siaga; Normal jika tidak ada keduanya": true,
+    "ringkasan: Normal + Waspada + Siaga = jumlah provinsi (tanpa Nasional)": true,
+    "setiap komoditas punya status Nasional": true
+  },
+  "peringatan": {
+    "komoditas yang model terpilihnya tidak mengalahkan Naive (Siaga kurang dapat diandalkan)": 2,
+    "seri Siaga/Waspada dengan catatan kualitas data": 5,
+    "tidak ada seri Siaga sama sekali (prakiraan mungkin terlalu halus terhadap batas)": 0,
+    "lebih dari separuh provinsi Waspada/Siaga pada satu komoditas": 0,
+    "seri Waspada yang sudah >= 3 hari lonjakan beruntun": 6
+  }
+}

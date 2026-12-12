@@ -1,0 +1,548 @@
+{
+  "waktu_run": "2026-12-12T12:07:03",
+  "sumber_pembacaan": "postgresql",
+  "lolos": true,
+  "hitung": {
+    "ok": 56,
+    "gagal_kritis": 0,
+    "peringatan": 3,
+    "info": 4
+  },
+  "tanggal_data_terakhir": "2026-12-11",
+  "metrik": {
+    "tanggal_data_terakhir": "2026-12-11",
+    "baris_harga_harian": 180250,
+    "jumlah_seri": 175,
+    "porsi_tidak_update_pct": 31.43,
+    "harga_nasional": {
+      "cat_5": 39450.0,
+      "cat_6": 38050.0,
+      "cat_4": 29150.0,
+      "cat_1": 16300.0,
+      "cat_7": 73500.0
+    },
+    "status": {
+      "Normal": 146,
+      "Waspada": 27,
+      "Siaga": 2
+    },
+    "silhouette_klaster": 0.232
+  },
+  "pemeriksaan": [
+    {
+      "kode": "KLP-01",
+      "dimensi": "KLP",
+      "pemeriksaan": "semua tabel serving wajib ada",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "tidak ada: "
+    },
+    {
+      "kode": "KLP-02",
+      "dimensi": "KLP",
+      "pemeriksaan": "tidak ada tabel kosong",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "kosong: "
+    },
+    {
+      "kode": "KLP-03",
+      "dimensi": "KLP",
+      "pemeriksaan": "semua kolom yang dipakai aplikasi ada",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KLP-04",
+      "dimensi": "KLP",
+      "pemeriksaan": "jumlah baris tiap tabel = manifest dan katalog",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KLP-05",
+      "dimensi": "KLP",
+      "pemeriksaan": "kunci tiap tabel (sesuai katalog_tabel) terisi dan unik",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KLP-06",
+      "dimensi": "KLP",
+      "pemeriksaan": "peta_provinsi.geojson valid: jumlah fitur dan id = tabel peta_provinsi",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KLP-07",
+      "dimensi": "KLP",
+      "pemeriksaan": "tidak ada kolom yang seluruhnya kosong",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KLP-08",
+      "dimensi": "KLP",
+      "pemeriksaan": "semua seri (komoditas x provinsi + Nasional) punya harga pada tanggal terakhir",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "hilang pada 2026-12-11: "
+    },
+    {
+      "kode": "KLP-09",
+      "dimensi": "KLP",
+      "pemeriksaan": "jumlah komoditas di harga_harian = dim_komoditas",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "VAL-01",
+      "dimensi": "VAL",
+      "pemeriksaan": "harga terisi dan > 0 (harga_harian, wilayah_terkini, komoditas_terkini)",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "VAL-02",
+      "dimensi": "VAL",
+      "pemeriksaan": "indeks relatif nasional wajar (20-300)",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": "0 nilai di luar rentang"
+    },
+    {
+      "kode": "VAL-03",
+      "dimensi": "VAL",
+      "pemeriksaan": "nilai kategori valid (status, arah, status_relatif, status_data)",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "VAL-04",
+      "dimensi": "VAL",
+      "pemeriksaan": "peringkat dalam 1..jumlah wilayah/komoditas dan kelas_harga 1..5",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "VAL-05",
+      "dimensi": "VAL",
+      "pemeriksaan": "prakiraan: yhat > 0, bawah <= yhat <= atas, horizon 1..10, target setelah asal",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "VAL-06",
+      "dimensi": "VAL",
+      "pemeriksaan": "akurasi model: MAE >= 0, RMSE >= MAE, MAPE >= 0",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "VAL-07",
+      "dimensi": "VAL",
+      "pemeriksaan": "kolom persen berada di 0-100",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "VAL-08",
+      "dimensi": "VAL",
+      "pemeriksaan": "kolom tanggal terbaca dan terisi",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "VAL-09",
+      "dimensi": "VAL",
+      "pemeriksaan": "tanggal data terakhir tidak di masa depan",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "tanggal data terakhir 2026-12-11 > hari ini 2026-12-12"
+    },
+    {
+      "kode": "SGR-01",
+      "dimensi": "SGR",
+      "pemeriksaan": "semua tabel memakai tanggal data terakhir yang sama",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "tanggal data terakhir 2026-12-11; berbeda: {}"
+    },
+    {
+      "kode": "SGR-02",
+      "dimensi": "SGR",
+      "pemeriksaan": "tabel 'terkini' hanya berisi satu tanggal",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "SGR-03",
+      "dimensi": "SGR",
+      "pemeriksaan": "data tidak usang (selisih hari kerja efektif <= 7)",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "data terakhir 2026-12-11, hari ini 2026-12-12: 0 hari kerja tanpa data (scraping gagal / BI belum update?)"
+    },
+    {
+      "kode": "SGR-04",
+      "dimensi": "SGR",
+      "pemeriksaan": "data cukup baru (selisih hari kerja efektif <= 1)",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": "data terakhir 2026-12-11: 0 hari kerja tertinggal dari 2026-12-12"
+    },
+    {
+      "kode": "SGR-05",
+      "dimensi": "SGR",
+      "pemeriksaan": "paket serving dimuat sesudah tanggal data terakhir",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "dimuat 2026-12-12 12:06:54, data terakhir 2026-12-11"
+    },
+    {
+      "kode": "SGR-06",
+      "dimensi": "SGR",
+      "pemeriksaan": "paket serving dimuat dalam 3 hari terakhir",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": "dimuat 0 hari lalu; jalankan load_serving ulang"
+    },
+    {
+      "kode": "SGR-07",
+      "dimensi": "SGR",
+      "pemeriksaan": "kalender mencakup seluruh horizon prakiraan",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": "kalender sampai 2027-01-01, prakiraan sampai 2026-12-25"
+    },
+    {
+      "kode": "KON-01",
+      "dimensi": "KON",
+      "pemeriksaan": "harga di wilayah_terkini = harga_harian pada tanggal terakhir",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-02",
+      "dimensi": "KON",
+      "pemeriksaan": "harga_nasional_rp di komoditas_terkini = harga Nasional di harga_harian",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-03",
+      "dimensi": "KON",
+      "pemeriksaan": "harga_nasional di wilayah_terkini = harga Nasional hari itu",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-04",
+      "dimensi": "KON",
+      "pemeriksaan": "perubahan % dan Rp (harian, mingguan, bulanan) = hitung ulang dari harga_harian",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-05",
+      "dimensi": "KON",
+      "pemeriksaan": "semua peringkat (termahal, termurah, naik, turun, bergejolak) = hitung ulang dari nilainya",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-06",
+      "dimensi": "KON",
+      "pemeriksaan": "kelas_harga = hitung ulang dari rank_termurah",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-07",
+      "dimensi": "KON",
+      "pemeriksaan": "arah (naik/turun/tetap) sesuai tanda perubahan %",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-08",
+      "dimensi": "KON",
+      "pemeriksaan": "jumlah Normal/Waspada/Siaga di komoditas_terkini dan ringkasan_peringatan = hitung dari status_peringatan",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-09",
+      "dimensi": "KON",
+      "pemeriksaan": "aturan status: Siaga bila ada kenaikan prakiraan, Waspada bila ada lonjakan, selain itu Normal",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "0 seri tidak sesuai"
+    },
+    {
+      "kode": "KON-10",
+      "dimensi": "KON",
+      "pemeriksaan": "status di wilayah_terkini = status_peringatan",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-11",
+      "dimensi": "KON",
+      "pemeriksaan": "harga_terakhir pada prakiraan dan status_peringatan = harga_harian tanggal terakhir",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-12",
+      "dimensi": "KON",
+      "pemeriksaan": "batas lonjakan (tau) sama di harga_harian, status_peringatan, dan lonjakan_ambang",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-13",
+      "dimensi": "KON",
+      "pemeriksaan": "geo_id wilayah_terkini ada di peta_provinsi dan sesuai dim_provinsi",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-14",
+      "dimensi": "KON",
+      "pemeriksaan": "model prakiraan terpilih: satu per komoditas dan sama dengan komoditas_terkini",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-15",
+      "dimensi": "KON",
+      "pemeriksaan": "klaster di wilayah_terkini = klaster K-Means pada k yang direkomendasikan",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KON-16",
+      "dimensi": "KON",
+      "pemeriksaan": "episode lonjakan: awal <= akhir dan tidak melewati tanggal data terakhir",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "REK-01",
+      "dimensi": "REK",
+      "pemeriksaan": "harga_harian memuat tepat seluruh baris hari kerja clean.fact_harga_harian",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "0 baris ada di hulu tapi tidak di serving, 0 baris sebaliknya"
+    },
+    {
+      "kode": "REK-02",
+      "dimensi": "REK",
+      "pemeriksaan": "harga di harga_harian sama dengan clean.fact_harga_harian",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "0 harga berbeda"
+    },
+    {
+      "kode": "REK-03",
+      "dimensi": "REK",
+      "pemeriksaan": "tanggal data terakhir serving = tanggal terakhir hari kerja di clean",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "clean sampai 2026-12-11, serving sampai 2026-12-11; muat ulang serving"
+    },
+    {
+      "kode": "REK-04",
+      "dimensi": "REK",
+      "pemeriksaan": "status_peringatan identik dengan modelling.alert_status (baris dan status)",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "REK-05",
+      "dimensi": "REK",
+      "pemeriksaan": "prakiraan identik dengan modelling.forecast_prediksi (baris dan yhat)",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KWJ-01",
+      "dimensi": "KWJ",
+      "pemeriksaan": "tidak ada perubahan harian ekstrem (> 30%) pada tanggal terakhir",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KWJ-02",
+      "dimensi": "KWJ",
+      "pemeriksaan": "porsi seri berharga diimputasi/beku pada tanggal terakhir <= 25%",
+      "tingkat": "peringatan",
+      "status": "PERINGATAN",
+      "detail": "31.4% seri tidak update"
+    },
+    {
+      "kode": "KWJ-03",
+      "dimensi": "KWJ",
+      "pemeriksaan": "porsi seri berharga diimputasi/beku tidak melebihi 50% (sumber data rusak?)",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "31.4% seri tidak update"
+    },
+    {
+      "kode": "KWJ-04",
+      "dimensi": "KWJ",
+      "pemeriksaan": "porsi seri berstatus Waspada/Siaga <= 50%",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": "16.6% seri Waspada/Siaga; periksa batas lonjakan dan data"
+    },
+    {
+      "kode": "KWJ-05",
+      "dimensi": "KWJ",
+      "pemeriksaan": "prakiraan model terpilih pada h10 tidak ekstrem (|perubahan| <= 50%)",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "KWJ-06",
+      "dimensi": "KWJ",
+      "pemeriksaan": "model prakiraan terpilih mengalahkan Naive di semua komoditas",
+      "tingkat": "peringatan",
+      "status": "PERINGATAN",
+      "detail": "tidak mengalahkan Naive: Bawang Putih, Beras; prakiraan kenaikan (Siaga) komoditas ini dibaca hati-hati"
+    },
+    {
+      "kode": "KWJ-07",
+      "dimensi": "KWJ",
+      "pemeriksaan": "klaster: silhouette rata-rata >= 0.25",
+      "tingkat": "peringatan",
+      "status": "PERINGATAN",
+      "detail": "silhouette 0.232 (struktur klaster lemah; hati-hati menafsirkan peta klaster)"
+    },
+    {
+      "kode": "KWJ-08",
+      "dimensi": "KWJ",
+      "pemeriksaan": "perbandingan dengan run sebelumnya",
+      "tingkat": "info",
+      "status": "INFO",
+      "detail": "belum ada run sebelumnya (run pertama); riwayat mulai dicatat"
+    },
+    {
+      "kode": "APP-01",
+      "dimensi": "APP",
+      "pemeriksaan": "peta: tiap komoditas punya kelas warna (>= 2 kelas) dan seluruh provinsinya ada di GeoJSON",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "APP-02",
+      "dimensi": "APP",
+      "pemeriksaan": "peta: ringkasan kelas, abu-abu (tidak update), putih (tidak ada data)",
+      "tingkat": "info",
+      "status": "INFO",
+      "detail": "cat_5: 5 kelas, 10 abu-abu, 4 putih; cat_6: 5 kelas, 13 abu-abu, 4 putih; cat_4: 5 kelas, 10 abu-abu, 4 putih; cat_1: 5 kelas, 13 abu-abu, 4 putih; cat_7: 5 kelas, 9 abu-abu, 4 putih"
+    },
+    {
+      "kode": "APP-03",
+      "dimensi": "APP",
+      "pemeriksaan": "top 5 termahal dan termurah: tepat 5 provinsi per komoditas dan tidak tumpang tindih",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "APP-04",
+      "dimensi": "APP",
+      "pemeriksaan": "top 5 naik dan turun: hanya berisi provinsi yang benar-benar naik/turun",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "APP-05",
+      "dimensi": "APP",
+      "pemeriksaan": "top 5 naik/turun yang kurang dari 5 baris (aplikasi perlu menampilkan apa adanya)",
+      "tingkat": "info",
+      "status": "INFO",
+      "detail": "2 dari 15 kombinasi komoditas x periode: cat_5/bulanan: 5 naik, 4 turun, cat_6/harian: 4 naik, 5 turun"
+    },
+    {
+      "kode": "APP-06",
+      "dimensi": "APP",
+      "pemeriksaan": "kartu komoditas: harga, perubahan, arah terisi dan riwayat Nasional >= 20 hari untuk sparkline",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "kolom kartu ada yang kosong"
+    },
+    {
+      "kode": "APP-07",
+      "dimensi": "APP",
+      "pemeriksaan": "ranking komoditas: peringkat 1 ada untuk naik, turun, bergejolak dan semua komoditas muncul",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "APP-08",
+      "dimensi": "APP",
+      "pemeriksaan": "grafik prakiraan: model terpilih punya 10 horizon untuk Nasional di semua komoditas",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "kode": "APP-09",
+      "dimensi": "APP",
+      "pemeriksaan": "peringatan dini per komoditas (provinsi)",
+      "tingkat": "info",
+      "status": "INFO",
+      "detail": "cat_5: Normal 33, Waspada 1; cat_6: Normal 29, Waspada 5; cat_4: Normal 20, Waspada 14; cat_1: Normal 25, Waspada 7, Siaga 2; cat_7: Normal 34"
+    }
+  ],
+  "riwayat": [
+    {
+      "waktu_run": "2026-12-12T12:07:03",
+      "lolos": true,
+      "ok": 56,
+      "gagal_kritis": 0,
+      "peringatan": 3,
+      "info": 4,
+      "tanggal_data_terakhir": "2026-12-11"
+    }
+  ]
+}

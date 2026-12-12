@@ -1,0 +1,7 @@
+model,nama_tampil,jenis,urutan,deskripsi
+naive,Naive (baseline),baseline,1,Harga terakhir dianggap tidak berubah. Dipakai sebagai pembanding semua model lain.
+seasonal_naive,Seasonal Naive,pembanding,2,Harga pada pekan yang sama tahun lalu; menguji apakah harga punya pola musiman.
+ses,Simple Exponential Smoothing,kandidat,3,Data terbaru diberi bobot lebih besar daripada data lama.
+damped_trend,Damped Trend,kandidat,4,"Memperhitungkan tren naik atau turun, tetapi dilandaikan agar prakiraan tidak melenceng jauh."
+dynamic_regression,Dynamic Regression,kandidat,5,Regresi dari kondisi harga saat ini dan kalender hari besar (sebelum dan sesudah).
+ensemble,Ensemble,kandidat,6,"Rata-rata Damped Trend dan Dynamic Regression, sehingga hasilnya lebih stabil."

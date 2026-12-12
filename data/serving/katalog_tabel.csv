@@ -1,0 +1,24 @@
+tabel,deskripsi,sumber,kunci,jumlah_baris,jumlah_kolom
+info_pembaruan,"Satu baris: kapan data dan prakiraan terakhir, kapan dimuat (untuk label 'data per ...')",(dihitung saat memuat),kunci,1,7
+katalog_tabel,"Kamus tabel serving: deskripsi, sumber, kunci, jumlah baris dan kolom",(dihitung saat memuat),tabel,23,6
+dim_komoditas,"Daftar komoditas (nama, kategori, satuan)",clean.dim_komoditas,komoditas_id,5,4
+dim_provinsi,Daftar provinsi dengan geo_id dan kode_prov untuk menghubungkan ke peta,clean.dim_provinsi,provinsi,38,5
+peta_provinsi,Batas provinsi (GeoJSON per baris); versi FeatureCollection ada di peta_provinsi.geojson,raw.raw_geo_provinsi,geo_id,38,4
+kalender,Kalender hari libur dan jendela menjelang hari besar per tanggal (termasuk beberapa hari ke depan),features.fitur_kalender,tanggal,1461,22
+harga_harian,Deret harga hari kerja per komoditas x provinsi (+ Nasional) untuk grafik tren,features.fitur_harga,"komoditas_id, provinsi, tanggal",180250,12
+komoditas_terkini,"Kartu ringkasan per komoditas pada tanggal data terakhir: harga nasional, perubahan % dan Rp + arah, peringkat naik/turun/bergejolak, status peringatan, model, batas lonjakan","modelling: ranking_komoditas, alert_ringkasan, forecast_model_terpilih, outlier_ambang, outlier_ringkasan",komoditas_id,5,51
+wilayah_terkini,"Satu baris per komoditas x provinsi: harga, kelas_harga 1-5 (warna peta), peringkat termahal/termurah/naik/turun/bergejolak, perubahan % dan Rp, status_data, status Normal/Waspada/Siaga, klaster, geo_id","modelling: ranking_wilayah_komoditas, alert_status, cluster_provinsi, cluster_ringkasan + clean.dim_provinsi","komoditas_id, provinsi",170,44
+prakiraan,Prakiraan 10 hari kerja semua model (rentang 80%); is_model_terpilih menandai model rekomendasi per komoditas,modelling.forecast_prediksi,"komoditas_id, provinsi, model, horizon",10500,13
+katalog_model,"Daftar model prakiraan: nama tampilan, jenis, dan penjelasan singkat untuk pilihan di aplikasi",(dibuat saat memuat; sesuai modelling_01_forecasting),model,6,5
+akurasi_model,"MAE, RMSE, MAPE dan skill terhadap Naive pada masa uji",modelling.forecast_metrik,"komoditas_id, provinsi, model, horizon",10800,11
+status_peringatan,"Status peringatan dini (Normal/Waspada/Siaga) per seri, dengan alasan dan bukti",modelling.alert_status,"komoditas_id, provinsi",175,38
+ringkasan_peringatan,Jumlah provinsi Normal/Waspada/Siaga per komoditas (+ baris semua komoditas),modelling.alert_ringkasan,komoditas,6,15
+lonjakan_ambang,Batas lonjakan IQR (tau) per komoditas dan perbandingan laju lonjakan latih vs uji,modelling.outlier_ambang,komoditas_id,5,17
+lonjakan_episode,Semua episode lonjakan historis per komoditas x provinsi,modelling.outlier_episode,"komoditas_id, provinsi, tanggal_awal",2605,20
+efek_hari_besar,Peluang awal lonjakan di dalam vs di luar jendela menjelang hari besar,modelling.outlier_hari_besar,"komoditas_id, hari_besar",25,12
+klaster_provinsi,Klaster K-Means (utama) dan hierarki tiap provinsi beserta fitur dan silhouette,modelling.cluster_provinsi,"k, provinsi",170,21
+klaster_profil,Profil harga rata-rata tiap klaster per komoditas (pusat klaster),modelling.cluster_profil,"k, klaster, komoditas",100,9
+klaster_ringkasan,"Label, anggota, dan ciri pembeda tiap klaster",modelling.cluster_ringkasan,"k, klaster",20,11
+klaster_evaluasi,Silhouette dan Davies-Bouldin untuk tiap jumlah klaster yang dicoba,modelling.cluster_evaluasi,k,5,9
+klaster_dendrogram,Matriks linkage hierarki (Ward) untuk menggambar dendrogram,modelling.cluster_dendrogram,langkah,33,8
+backtest,"Prediksi vs aktual pada masa uji, semua model dalam format lebar (kolom prediksi_<model>), horizon 5 dan 10",modelling.forecast_backtest,"komoditas_id, provinsi, horizon, tanggal_asal",83825,12

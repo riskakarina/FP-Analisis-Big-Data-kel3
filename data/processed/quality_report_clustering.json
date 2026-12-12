@@ -1,0 +1,49 @@
+{
+  "jendela": {
+    "tanggal_awal": "2025-12-15",
+    "tanggal_akhir": "2026-12-11",
+    "hari_kerja_dalam_jendela": 260
+  },
+  "jumlah_provinsi": 34,
+  "jumlah_fitur": 10,
+  "k_terpilih": 3,
+  "alasan_k": "k rekomendasi tetap (K_REKOMENDASI = 3): memisahkan kelompok provinsi bergejolak; k = 2..6 tetap dihitung dan dapat dipilih pengguna",
+  "silhouette_rata2_kmeans": 0.23187817044572598,
+  "davies_bouldin_kmeans": 1.330273424241319,
+  "korelasi_kofenetik": 0.7505403660916823,
+  "ari_hierarki_vs_kmeans": 0.6202902910430924,
+  "ari_antar_seed_min": 0.9036836382365846,
+  "ukuran_klaster": {
+    "1": 6,
+    "2": 6,
+    "3": 22
+  },
+  "pemeriksaan_kritis": {
+    "fitur tidak ada yang kosong atau tak hingga": true,
+    "setiap provinsi muncul tepat satu kali": true,
+    "tidak ada seri 'Nasional' di antara objek": true,
+    "jumlah klaster K-Means = k terpilih dan tidak ada klaster kosong": true,
+    "jumlah klaster hierarki = k terpilih": true,
+    "nomor klaster K-Means berurutan 1..k": true,
+    "klaster 1 memiliki rata-rata level tertinggi": true,
+    "jumlah anggota ringkasan = jumlah provinsi": true,
+    "urutan dendrogram adalah permutasi 1..n": true,
+    "matriks linkage memiliki n-1 langkah": true
+  },
+  "peringatan": {
+    "klaster K-Means dengan anggota < 3 provinsi": 0,
+    "silhouette rata-rata K-Means < 0,25 (struktur klaster lemah)": 1,
+    "provinsi bersilhouette negatif (kemungkinan salah klaster)": 2,
+    "K-Means tidak konsisten antar seed (ARI < 0,99)": 1,
+    "provinsi dengan porsi harga diimputasi > 20% pada jendela": 0,
+    "provinsi yang dikelompokkan beda oleh hierarki dan K-Means": 4
+  },
+  "ukuran_klaster_terkecil": 6,
+  "k_dihitung": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "tanggal_acuan": "2026-12-11",
+  "jumlah_komoditas": 5,
+  "jumlah_provinsi": 34,
+  "pemeriksaan_kritis": {
+    "jumlah baris wilayah = komoditas x provinsi": true,
+    "jumlah baris komoditas = jumlah komoditas": true,
+    "tidak ada duplikat (komoditas, provinsi)": true,
+    "metrik wilayah tidak ada yang kosong": true,
+    "setiap komoditas punya peringkat 1 di semua jenis peringkat": true,
+    "peringkat tidak melebihi jumlah wilayah": true,
+    "indeks relatif seri Nasional = 100": true,
+    "nama komoditas ditemukan untuk semua baris": true,
+    "peringkat komoditas (naik, turun, bergejolak) punya peringkat 1 dan tidak melebihi jumlah komoditas": true,
+    "kelas_harga bernilai 1..5 dan tidak turun saat rank_termurah naik": true,
+    "kelas_harga: provinsi berharga sama dalam satu komoditas selalu satu kelas": true,
+    "kelas_harga: kelas 1 memuat provinsi termurah dan kelas tertinggi memuat provinsi termahal": true,
+    "tanda perubahan Rupiah = tanda perubahan persen (semua jendela, wilayah dan komoditas)": true,
+    "arah (naik/turun/tetap) sesuai tanda perubahan persen": true,
+    "peringkat turun: yang terendah bernilai paling negatif (bukan paling positif)": true
+  },
+  "peringatan": {
+    "seri wilayah dengan harga diimputasi pada tanggal acuan": 45,
+    "seri wilayah dengan harga beku (>= 20 hari kerja sama)": 15,
+    "komoditas nasional dengan harga diimputasi/beku": 0,
+    "kombinasi komoditas x periode dengan < 5 provinsi naik (top 5 naik tidak penuh)": 1,
+    "kombinasi komoditas x periode dengan < 5 provinsi turun (top 5 turun tidak penuh)": 1
+  }
+}

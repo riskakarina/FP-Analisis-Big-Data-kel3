@@ -1,0 +1,39 @@
+provinsi,ada_data_harga,geo_id,kode_prov,ada_geometri
+Aceh,True,11,11,True
+Bali,True,51,51,True
+Banten,True,36,36,True
+Bengkulu,True,17,17,True
+DKI Jakarta,True,31,31,True
+Daerah Istimewa Yogyakarta,True,34,34,True
+Gorontalo,True,75,75,True
+Jambi,True,15,15,True
+Jawa Barat,True,32,32,True
+Jawa Tengah,True,33,33,True
+Jawa Timur,True,35,35,True
+Kalimantan Barat,True,61,61,True
+Kalimantan Selatan,True,63,63,True
+Kalimantan Tengah,True,62,62,True
+Kalimantan Timur,True,64,64,True
+Kalimantan Utara,True,65,65,True
+Kepulauan Bangka Belitung,True,19,19,True
+Kepulauan Riau,True,21,21,True
+Lampung,True,18,18,True
+Maluku,True,81,81,True
+Maluku Utara,True,82,82,True
+Nusa Tenggara Barat,True,52,52,True
+Nusa Tenggara Timur,True,53,53,True
+Papua,True,91-A,91,True
+Papua Barat,True,92-A,92,True
+Papua Barat Daya,False,92-B,92,True
+Papua Pegunungan,False,91-B,91,True
+Papua Selatan,False,91-C,91,True
+Papua Tengah,False,91-D,91,True
+Riau,True,14,14,True
+Sulawesi Barat,True,76,76,True
+Sulawesi Selatan,True,73,73,True
+Sulawesi Tengah,True,72,72,True
+Sulawesi Tenggara,True,74,74,True
+Sulawesi Utara,True,71,71,True
+Sumatera Barat,True,13,13,True
+Sumatera Selatan,True,16,16,True
+Sumatera Utara,True,12,12,True

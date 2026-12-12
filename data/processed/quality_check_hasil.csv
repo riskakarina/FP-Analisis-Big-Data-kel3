@@ -1,0 +1,64 @@
+waktu_run,tanggal_data_terakhir,kode,dimensi,pemeriksaan,tingkat,status,detail
+2026-12-12T12:07:03,2026-12-11,KLP-01,KLP,semua tabel serving wajib ada,kritis,OK,tidak ada: 
+2026-12-12T12:07:03,2026-12-11,KLP-02,KLP,tidak ada tabel kosong,kritis,OK,kosong: 
+2026-12-12T12:07:03,2026-12-11,KLP-03,KLP,semua kolom yang dipakai aplikasi ada,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KLP-04,KLP,jumlah baris tiap tabel = manifest dan katalog,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KLP-05,KLP,kunci tiap tabel (sesuai katalog_tabel) terisi dan unik,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KLP-06,KLP,peta_provinsi.geojson valid: jumlah fitur dan id = tabel peta_provinsi,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KLP-07,KLP,tidak ada kolom yang seluruhnya kosong,peringatan,OK,
+2026-12-12T12:07:03,2026-12-11,KLP-08,KLP,semua seri (komoditas x provinsi + Nasional) punya harga pada tanggal terakhir,kritis,OK,hilang pada 2026-12-11: 
+2026-12-12T12:07:03,2026-12-11,KLP-09,KLP,jumlah komoditas di harga_harian = dim_komoditas,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,VAL-01,VAL,"harga terisi dan > 0 (harga_harian, wilayah_terkini, komoditas_terkini)",kritis,OK,
+2026-12-12T12:07:03,2026-12-11,VAL-02,VAL,indeks relatif nasional wajar (20-300),peringatan,OK,0 nilai di luar rentang
+2026-12-12T12:07:03,2026-12-11,VAL-03,VAL,"nilai kategori valid (status, arah, status_relatif, status_data)",kritis,OK,
+2026-12-12T12:07:03,2026-12-11,VAL-04,VAL,peringkat dalam 1..jumlah wilayah/komoditas dan kelas_harga 1..5,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,VAL-05,VAL,"prakiraan: yhat > 0, bawah <= yhat <= atas, horizon 1..10, target setelah asal",kritis,OK,
+2026-12-12T12:07:03,2026-12-11,VAL-06,VAL,"akurasi model: MAE >= 0, RMSE >= MAE, MAPE >= 0",kritis,OK,
+2026-12-12T12:07:03,2026-12-11,VAL-07,VAL,kolom persen berada di 0-100,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,VAL-08,VAL,kolom tanggal terbaca dan terisi,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,VAL-09,VAL,tanggal data terakhir tidak di masa depan,kritis,OK,tanggal data terakhir 2026-12-11 > hari ini 2026-12-12
+2026-12-12T12:07:03,2026-12-11,SGR-01,SGR,semua tabel memakai tanggal data terakhir yang sama,kritis,OK,tanggal data terakhir 2026-12-11; berbeda: {}
+2026-12-12T12:07:03,2026-12-11,SGR-02,SGR,tabel 'terkini' hanya berisi satu tanggal,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,SGR-03,SGR,data tidak usang (selisih hari kerja efektif <= 7),kritis,OK,"data terakhir 2026-12-11, hari ini 2026-12-12: 0 hari kerja tanpa data (scraping gagal / BI belum update?)"
+2026-12-12T12:07:03,2026-12-11,SGR-04,SGR,data cukup baru (selisih hari kerja efektif <= 1),peringatan,OK,data terakhir 2026-12-11: 0 hari kerja tertinggal dari 2026-12-12
+2026-12-12T12:07:03,2026-12-11,SGR-05,SGR,paket serving dimuat sesudah tanggal data terakhir,kritis,OK,"dimuat 2026-12-12 12:06:54, data terakhir 2026-12-11"
+2026-12-12T12:07:03,2026-12-11,SGR-06,SGR,paket serving dimuat dalam 3 hari terakhir,peringatan,OK,dimuat 0 hari lalu; jalankan load_serving ulang
+2026-12-12T12:07:03,2026-12-11,SGR-07,SGR,kalender mencakup seluruh horizon prakiraan,peringatan,OK,"kalender sampai 2027-01-01, prakiraan sampai 2026-12-25"
+2026-12-12T12:07:03,2026-12-11,KON-01,KON,harga di wilayah_terkini = harga_harian pada tanggal terakhir,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-02,KON,harga_nasional_rp di komoditas_terkini = harga Nasional di harga_harian,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-03,KON,harga_nasional di wilayah_terkini = harga Nasional hari itu,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-04,KON,"perubahan % dan Rp (harian, mingguan, bulanan) = hitung ulang dari harga_harian",kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-05,KON,"semua peringkat (termahal, termurah, naik, turun, bergejolak) = hitung ulang dari nilainya",kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-06,KON,kelas_harga = hitung ulang dari rank_termurah,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-07,KON,arah (naik/turun/tetap) sesuai tanda perubahan %,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-08,KON,jumlah Normal/Waspada/Siaga di komoditas_terkini dan ringkasan_peringatan = hitung dari status_peringatan,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-09,KON,"aturan status: Siaga bila ada kenaikan prakiraan, Waspada bila ada lonjakan, selain itu Normal",kritis,OK,0 seri tidak sesuai
+2026-12-12T12:07:03,2026-12-11,KON-10,KON,status di wilayah_terkini = status_peringatan,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-11,KON,harga_terakhir pada prakiraan dan status_peringatan = harga_harian tanggal terakhir,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-12,KON,"batas lonjakan (tau) sama di harga_harian, status_peringatan, dan lonjakan_ambang",kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-13,KON,geo_id wilayah_terkini ada di peta_provinsi dan sesuai dim_provinsi,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-14,KON,model prakiraan terpilih: satu per komoditas dan sama dengan komoditas_terkini,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-15,KON,klaster di wilayah_terkini = klaster K-Means pada k yang direkomendasikan,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KON-16,KON,episode lonjakan: awal <= akhir dan tidak melewati tanggal data terakhir,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,REK-01,REK,harga_harian memuat tepat seluruh baris hari kerja clean.fact_harga_harian,kritis,OK,"0 baris ada di hulu tapi tidak di serving, 0 baris sebaliknya"
+2026-12-12T12:07:03,2026-12-11,REK-02,REK,harga di harga_harian sama dengan clean.fact_harga_harian,kritis,OK,0 harga berbeda
+2026-12-12T12:07:03,2026-12-11,REK-03,REK,tanggal data terakhir serving = tanggal terakhir hari kerja di clean,kritis,OK,"clean sampai 2026-12-11, serving sampai 2026-12-11; muat ulang serving"
+2026-12-12T12:07:03,2026-12-11,REK-04,REK,status_peringatan identik dengan modelling.alert_status (baris dan status),kritis,OK,
+2026-12-12T12:07:03,2026-12-11,REK-05,REK,prakiraan identik dengan modelling.forecast_prediksi (baris dan yhat),kritis,OK,
+2026-12-12T12:07:03,2026-12-11,KWJ-01,KWJ,tidak ada perubahan harian ekstrem (> 30%) pada tanggal terakhir,peringatan,OK,
+2026-12-12T12:07:03,2026-12-11,KWJ-02,KWJ,porsi seri berharga diimputasi/beku pada tanggal terakhir <= 25%,peringatan,PERINGATAN,31.4% seri tidak update
+2026-12-12T12:07:03,2026-12-11,KWJ-03,KWJ,porsi seri berharga diimputasi/beku tidak melebihi 50% (sumber data rusak?),kritis,OK,31.4% seri tidak update
+2026-12-12T12:07:03,2026-12-11,KWJ-04,KWJ,porsi seri berstatus Waspada/Siaga <= 50%,peringatan,OK,16.6% seri Waspada/Siaga; periksa batas lonjakan dan data
+2026-12-12T12:07:03,2026-12-11,KWJ-05,KWJ,prakiraan model terpilih pada h10 tidak ekstrem (|perubahan| <= 50%),peringatan,OK,
+2026-12-12T12:07:03,2026-12-11,KWJ-06,KWJ,model prakiraan terpilih mengalahkan Naive di semua komoditas,peringatan,PERINGATAN,"tidak mengalahkan Naive: Bawang Putih, Beras; prakiraan kenaikan (Siaga) komoditas ini dibaca hati-hati"
+2026-12-12T12:07:03,2026-12-11,KWJ-07,KWJ,klaster: silhouette rata-rata >= 0.25,peringatan,PERINGATAN,silhouette 0.232 (struktur klaster lemah; hati-hati menafsirkan peta klaster)
+2026-12-12T12:07:03,2026-12-11,KWJ-08,KWJ,perbandingan dengan run sebelumnya,info,INFO,belum ada run sebelumnya (run pertama); riwayat mulai dicatat
+2026-12-12T12:07:03,2026-12-11,APP-01,APP,peta: tiap komoditas punya kelas warna (>= 2 kelas) dan seluruh provinsinya ada di GeoJSON,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,APP-02,APP,"peta: ringkasan kelas, abu-abu (tidak update), putih (tidak ada data)",info,INFO,"cat_5: 5 kelas, 10 abu-abu, 4 putih; cat_6: 5 kelas, 13 abu-abu, 4 putih; cat_4: 5 kelas, 10 abu-abu, 4 putih; cat_1: 5 kelas, 13 abu-abu, 4 putih; cat_7: 5 kelas, 9 abu-abu, 4 putih"
+2026-12-12T12:07:03,2026-12-11,APP-03,APP,top 5 termahal dan termurah: tepat 5 provinsi per komoditas dan tidak tumpang tindih,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,APP-04,APP,top 5 naik dan turun: hanya berisi provinsi yang benar-benar naik/turun,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,APP-05,APP,top 5 naik/turun yang kurang dari 5 baris (aplikasi perlu menampilkan apa adanya),info,INFO,"2 dari 15 kombinasi komoditas x periode: cat_5/bulanan: 5 naik, 4 turun, cat_6/harian: 4 naik, 5 turun"
+2026-12-12T12:07:03,2026-12-11,APP-06,APP,"kartu komoditas: harga, perubahan, arah terisi dan riwayat Nasional >= 20 hari untuk sparkline",kritis,OK,kolom kartu ada yang kosong
+2026-12-12T12:07:03,2026-12-11,APP-07,APP,"ranking komoditas: peringkat 1 ada untuk naik, turun, bergejolak dan semua komoditas muncul",kritis,OK,
+2026-12-12T12:07:03,2026-12-11,APP-08,APP,grafik prakiraan: model terpilih punya 10 horizon untuk Nasional di semua komoditas,kritis,OK,
+2026-12-12T12:07:03,2026-12-11,APP-09,APP,peringatan dini per komoditas (provinsi),info,INFO,"cat_5: Normal 33, Waspada 1; cat_6: Normal 29, Waspada 5; cat_4: Normal 20, Waspada 14; cat_1: Normal 25, Waspada 7, Siaga 2; cat_7: Normal 34"

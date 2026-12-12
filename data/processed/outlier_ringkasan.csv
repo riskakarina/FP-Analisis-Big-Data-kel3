@@ -1,0 +1,6 @@
+komoditas_id,komoditas,n_seri_provinsi,tau_pct,porsi_hari_lonjakan_pct,n_episode,n_episode_latih,n_episode_uji,provinsi_paling_sering,episode_provinsi_tersering,bulan_tersering,episode_bulan_tersering,episode_terbesar_provinsi,episode_terbesar_tanggal,episode_terbesar_ret_5_pct,porsi_episode_menjelang_hari_besar_pct,n_episode_dicurigai_salah_catat
+cat_1,Beras,34,0.7692307692307443,8.954882924043405,586,468,118,Kalimantan Timur,37,Januari,73,Riau,2023-06-30,14.7887323943662,23.549488054607508,0
+cat_4,Telur Ayam,34,2.5249144213780994,7.838378069674472,598,480,118,Kalimantan Timur,39,Februari,72,Kalimantan Utara,2025-01-06,48.78419452887539,34.448160535117054,1
+cat_5,Bawang Merah,34,11.851284123192851,4.454597372929754,374,326,48,Gorontalo,22,April,59,Bali,2023-12-12,132.59668508287294,39.839572192513366,2
+cat_6,Bawang Putih,34,3.9926336310188715,6.470588235294119,585,473,112,Kalimantan Timur,34,April,76,Riau,2023-03-21,76.96428571428571,35.8974358974359,2
+cat_7,Cabai Merah,34,25.970417909083757,3.8892061679040553,425,321,104,Jambi,34,Maret,59,Sumatera Utara,2025-12-01,149.95391705069125,48.705882352941174,4

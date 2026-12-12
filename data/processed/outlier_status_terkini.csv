@@ -1,0 +1,176 @@
+tanggal,komoditas_id,komoditas,provinsi,harga,ret_5_pct,tau_pct,ret_5_per_batas,is_lonjakan,lonjakan_5_hari_terakhir,hari_lonjakan_beruntun,harga_diimputasi,harga_beku,dicurigai_salah_catat,status_lonjakan
+2026-12-11,cat_1,Beras,Jawa Timur,15650.0,2.287581699346397,0.7692307692307443,2.9738562091504126,True,True,3,False,False,False,Lonjakan
+2026-12-11,cat_1,Beras,Lampung,16400.0,1.5479876160990669,0.7692307692307443,2.012383900928852,True,True,4,False,False,False,Lonjakan
+2026-12-11,cat_1,Beras,Kalimantan Selatan,20000.0,1.2658227848101333,0.7692307692307443,1.6455696202532266,True,True,3,False,False,False,Lonjakan
+2026-12-11,cat_1,Beras,Banten,16550.0,0.9146341463414531,0.7692307692307443,1.1890243902439277,True,True,2,False,False,False,Lonjakan
+2026-12-11,cat_1,Beras,Nusa Tenggara Barat,14500.0,0.694444444444442,0.7692307692307443,0.9027777777778039,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Jawa Tengah,15800.0,0.6369426751592355,0.7692307692307443,0.828025477707033,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Sulawesi Barat,14600.0,0.3436426116838476,0.7692307692307443,0.44673539518901634,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Sulawesi Utara,16350.0,0.30674846625766694,0.7692307692307443,0.39877300613497996,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Jambi,16550.0,0.3030303030302939,0.7692307692307443,0.3939393939393948,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_1,Beras,Bengkulu,16600.0,0.30211480362538623,0.7692307692307443,0.3927492447130148,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_1,Beras,Kalimantan Utara,17250.0,0.29069767441860517,0.7692307692307443,0.377906976744199,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Kepulauan Bangka Belitung,15850.0,0.0,0.7692307692307443,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Kepulauan Riau,15250.0,0.0,0.7692307692307443,0.0,False,False,0,True,True,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Maluku,17000.0,0.0,0.7692307692307443,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Maluku Utara,18250.0,0.0,0.7692307692307443,0.0,False,False,0,True,True,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Nusa Tenggara Timur,15900.0,0.0,0.7692307692307443,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Papua Barat,17250.0,0.0,0.7692307692307443,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Riau,17800.0,0.0,0.7692307692307443,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Kalimantan Tengah,20700.0,0.0,0.7692307692307443,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,DKI Jakarta,17000.0,0.0,0.7692307692307443,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Daerah Istimewa Yogyakarta,14800.0,0.0,0.7692307692307443,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Gorontalo,16700.0,0.0,0.7692307692307443,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Kalimantan Barat,17050.0,0.0,0.7692307692307443,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Sulawesi Selatan,14600.0,0.0,0.7692307692307443,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Sulawesi Tenggara,15900.0,0.0,0.7692307692307443,0.0,False,False,0,True,True,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Bali,15950.0,-0.31250000000000444,0.7692307692307443,-0.40625000000001893,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_1,Beras,Sulawesi Tengah,16100.0,-0.9230769230769265,0.7692307692307443,-1.2000000000000433,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Jawa Barat,15500.0,-0.9584664536741228,0.7692307692307443,-1.2460063897764,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Kalimantan Timur,16600.0,-1.4836795252225476,0.7692307692307443,-1.9287833827893746,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Nasional,16300.0,-1.5105740181268867,0.7692307692307443,-1.9637462235650165,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Sumatera Selatan,16000.0,-2.1406727828746197,0.7692307692307443,-2.7828746177370958,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Aceh,15350.0,-2.5396825396825418,0.7692307692307443,-3.3015873015874115,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Sumatera Barat,17250.0,-4.6961325966850875,0.7692307692307443,-6.104972375690812,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Papua,18000.0,-6.735751295336789,0.7692307692307443,-8.75647668393811,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_1,Beras,Sumatera Utara,14200.0,-7.792207792207795,0.7692307692307443,-10.129870129870461,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Sumatera Selatan,29850.0,8.34845735027223,2.5249144213780994,3.30643180599984,False,True,0,True,False,False,Baru melonjak
+2026-12-11,cat_4,Telur Ayam,Kalimantan Timur,30450.0,5.729166666666674,2.5249144213780994,2.269053801649124,True,True,2,False,False,False,Lonjakan
+2026-12-11,cat_4,Telur Ayam,Jawa Timur,27400.0,5.384615384615388,2.5249144213780994,2.132593223368126,True,True,11,False,False,False,Lonjakan
+2026-12-11,cat_4,Telur Ayam,Kalimantan Selatan,30250.0,4.31034482758621,2.5249144213780994,1.7071251172281798,True,True,6,False,False,False,Lonjakan
+2026-12-11,cat_4,Telur Ayam,Kalimantan Barat,32700.0,3.3175355450236976,2.5249144213780994,1.3139199954400773,False,True,0,True,False,False,Baru melonjak
+2026-12-11,cat_4,Telur Ayam,Daerah Istimewa Yogyakarta,28150.0,3.3027522935779707,2.5249144213780994,1.3080650439531836,True,True,2,False,False,False,Lonjakan
+2026-12-11,cat_4,Telur Ayam,Aceh,28650.0,3.0575539568345356,2.5249144213780994,1.210953500422292,True,True,2,False,False,False,Lonjakan
+2026-12-11,cat_4,Telur Ayam,Lampung,26950.0,2.8625954198473247,2.5249144213780994,1.133739581670621,True,True,2,False,False,False,Lonjakan
+2026-12-11,cat_4,Telur Ayam,DKI Jakarta,27500.0,2.8037383177569986,2.5249144213780994,1.1104290482157082,True,True,11,False,False,False,Lonjakan
+2026-12-11,cat_4,Telur Ayam,Jawa Tengah,27050.0,2.4621212121212155,2.5249144213780994,0.9751305593864004,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_4,Telur Ayam,Jambi,26350.0,1.934235976789167,2.5249144213780994,0.7660600139205749,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Jawa Barat,27800.0,1.4598540145985384,2.5249144213780994,0.5781796017473533,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_4,Telur Ayam,Sulawesi Barat,24950.0,1.4227642276422703,2.5249144213780994,0.5634900793452338,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Kalimantan Tengah,33000.0,1.2269938650306678,2.5249144213780994,0.48595463459746646,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Nusa Tenggara Barat,29000.0,1.0452961672473782,2.5249144213780994,0.41399271135568033,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Bengkulu,27400.0,0.7352941176470562,2.5249144213780994,0.2912154611742177,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_4,Telur Ayam,Sulawesi Selatan,24250.0,0.6224066390041472,2.5249144213780994,0.24650603352506392,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Riau,28250.0,0.3552397868561208,2.5249144213780994,0.14069379296516146,False,True,0,True,False,False,Baru melonjak
+2026-12-11,cat_4,Telur Ayam,Sumatera Barat,28850.0,0.17361111111111605,2.5249144213780994,0.06875920611058137,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Kalimantan Utara,29500.0,0.1697792869269854,2.5249144213780994,0.06724160054277,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Papua Barat,34000.0,0.0,2.5249144213780994,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Nusa Tenggara Timur,31400.0,0.0,2.5249144213780994,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Sulawesi Tenggara,28350.0,0.0,2.5249144213780994,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Kepulauan Bangka Belitung,31950.0,0.0,2.5249144213780994,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Kepulauan Riau,30000.0,0.0,2.5249144213780994,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Maluku,35200.0,0.0,2.5249144213780994,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Maluku Utara,40900.0,0.0,2.5249144213780994,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Gorontalo,32300.0,-0.6153846153846176,2.5249144213780994,-0.24372493981350085,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Sulawesi Utara,30200.0,-0.6578947368421018,2.5249144213780994,-0.26056120210324696,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Bali,28450.0,-0.6980802792321161,2.5249144213780994,-0.27647680781636297,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Banten,28250.0,-0.8771929824561431,2.5249144213780994,-0.3474149361376655,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_4,Telur Ayam,Nasional,29150.0,-1.1864406779661052,2.5249144213780994,-0.4698934220980628,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Sulawesi Tengah,29350.0,-2.003338898163609,2.5249144213780994,-0.7934284351190746,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Papua,35750.0,-4.666666666666663,2.5249144213780994,-1.8482474602523735,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_4,Telur Ayam,Sumatera Utara,27850.0,-7.475083056478404,2.5249144213780994,-2.9605292730668076,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Bali,35000.0,8.695652173913038,11.851284123192851,0.7337307994241509,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Jawa Timur,35400.0,8.422664624808585,11.851284123192851,0.7106963715708671,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Kalimantan Selatan,35850.0,6.222222222222218,11.851284123192851,0.5250251498101701,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Banten,40000.0,4.849279161205766,11.851284123192851,0.4091775296919743,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Papua Barat,55000.0,4.761904761904767,11.851284123192851,0.40180496158941664,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_5,Bawang Merah,Kepulauan Riau,48700.0,4.17112299465241,11.851284123192851,0.3519553620767189,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Sumatera Barat,36000.0,3.597122302158273,11.851284123192851,0.3035217335747389,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Kalimantan Timur,40000.0,3.4928848641655907,11.851284123192851,0.2947262784232848,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Maluku,43150.0,2.9832935560859086,11.851284123192851,0.2517274520697408,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Gorontalo,45650.0,2.8153153153153143,11.851284123192851,0.23755360904779668,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Kepulauan Bangka Belitung,41250.0,2.4844720496894457,11.851284123192851,0.20963737126404364,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Kalimantan Utara,45650.0,2.2396416573348343,11.851284123192851,0.18897881732089072,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,DKI Jakarta,41850.0,2.073170731707319,11.851284123192851,0.17493216010661186,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Riau,36450.0,1.532033426183843,11.851284123192851,0.12927151271191517,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Sulawesi Tenggara,40000.0,1.522842639593902,11.851284123192851,0.12849600294483815,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Sulawesi Utara,41250.0,1.4760147601476037,11.851284123192851,0.12454471134136905,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Sulawesi Selatan,35250.0,1.4388489208633004,11.851284123192851,0.1214086934298948,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Kalimantan Tengah,38750.0,0.6493506493506551,11.851284123192851,0.05479158567128452,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Kalimantan Barat,43150.0,0.11600928074246841,11.851284123192851,0.009788751964476098,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Sulawesi Barat,37500.0,0.0,11.851284123192851,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Daerah Istimewa Yogyakarta,40000.0,0.0,11.851284123192851,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Bengkulu,43750.0,0.0,11.851284123192851,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Nusa Tenggara Timur,30000.0,0.0,11.851284123192851,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Maluku Utara,57500.0,0.0,11.851284123192851,0.0,False,False,0,True,True,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Nasional,39450.0,-0.12658227848101333,11.851284123192851,-0.010680891384022513,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Lampung,32400.0,-0.3076923076923088,11.851284123192851,-0.025962782133470065,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Aceh,35000.0,-0.4267425320056861,11.851284123192851,-0.03600812600303414,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Nusa Tenggara Barat,28150.0,-0.8802816901408494,11.851284123192851,-0.07427732564593119,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Jambi,35650.0,-0.9722222222222188,11.851284123192851,-0.08203517965783885,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Jawa Tengah,34500.0,-1.5691868758915817,11.851284123192851,-0.13240648520278894,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Sulawesi Tengah,39250.0,-2.846534653465349,11.851284123192851,-0.24018786689070323,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Jawa Barat,36700.0,-4.79896238651103,11.851284123192851,-0.40493184845003466,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Papua,57500.0,-4.958677685950407,11.851284123192851,-0.4184084723988957,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Sumatera Selatan,35000.0,-7.284768211920534,11.851284123192851,-0.6146817624314914,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_5,Bawang Merah,Sumatera Utara,33800.0,-7.523939808481527,11.851284123192851,-0.63486283260708,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Sumatera Barat,36000.0,9.92366412213741,3.9926336310188715,2.485493295713439,True,True,2,False,False,False,Lonjakan
+2026-12-11,cat_6,Bawang Putih,Bali,33000.0,5.600000000000005,3.9926336310188715,1.4025829859502918,True,True,2,False,False,False,Lonjakan
+2026-12-11,cat_6,Bawang Putih,Kalimantan Timur,39500.0,5.333333333333323,3.9926336310188715,1.3357933199526553,True,True,2,False,False,False,Lonjakan
+2026-12-11,cat_6,Bawang Putih,Jawa Barat,38750.0,3.1957390146471365,3.9926336310188715,0.8004087802645751,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_6,Bawang Putih,Kalimantan Barat,37050.0,2.77392510402219,3.9926336310188715,0.6947607420003419,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Sulawesi Tengah,41250.0,2.7397260273972712,3.9926336310188715,0.6861951986058201,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Kalimantan Tengah,39500.0,2.5974025974025983,3.9926336310188715,0.6505486947821387,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Maluku,42000.0,1.8181818181818077,3.9926336310188715,0.45538408634749433,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Sulawesi Selatan,36200.0,1.4005602240896309,3.9926336310188715,0.3507860609119362,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Kepulauan Riau,29500.0,0.8547008547008517,3.9926336310188715,0.21406944230010466,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Jawa Timur,28250.0,0.3552397868561208,3.9926336310188715,0.08897380017446477,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Jambi,32900.0,0.0,3.9926336310188715,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Jawa Tengah,36850.0,0.0,3.9926336310188715,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Bengkulu,37500.0,0.0,3.9926336310188715,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Daerah Istimewa Yogyakarta,43250.0,0.0,3.9926336310188715,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,DKI Jakarta,43950.0,0.0,3.9926336310188715,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Nusa Tenggara Timur,41250.0,0.0,3.9926336310188715,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Maluku Utara,56250.0,0.0,3.9926336310188715,0.0,False,False,0,True,True,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Lampung,34650.0,0.0,3.9926336310188715,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Kalimantan Selatan,34150.0,0.0,3.9926336310188715,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Papua Barat,50000.0,0.0,3.9926336310188715,0.0,False,False,0,False,True,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Sulawesi Utara,37500.0,0.0,3.9926336310188715,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Sulawesi Tenggara,44750.0,0.0,3.9926336310188715,0.0,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Sulawesi Barat,38100.0,0.0,3.9926336310188715,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Nasional,38050.0,-0.1312335958005284,3.9926336310188715,-0.032868930116946186,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Gorontalo,38400.0,-0.2597402597402598,3.9926336310188715,-0.06505486947821387,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Nusa Tenggara Barat,33150.0,-0.3007518796992459,3.9926336310188715,-0.07532669097477337,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Kalimantan Utara,41850.0,-0.3571428571428559,3.9926336310188715,-0.08945044553254373,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Riau,32800.0,-0.4552352048558417,3.9926336310188715,-0.11401877731007119,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Kepulauan Bangka Belitung,34900.0,-0.7112375533428139,3.9926336310188715,-0.17813744487277555,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Banten,34250.0,-2.1428571428571463,3.9926336310188715,-0.5367026731952652,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Papua,51250.0,-5.9633027522935755,3.9926336310188715,-1.4935762465066982,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Sumatera Selatan,32000.0,-6.569343065693434,3.9926336310188715,-1.645365859430738,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_6,Bawang Putih,Sumatera Utara,30800.0,-10.724637681159422,3.9926336310188715,-2.686106132513497,False,True,0,False,False,False,Baru melonjak
+2026-12-11,cat_6,Bawang Putih,Aceh,29500.0,-18.055555555555557,3.9926336310188715,-4.522216968589728,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Jawa Timur,48150.0,18.742293464858207,25.970417909083757,0.7216785471250601,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Sumatera Barat,97500.0,17.469879518072283,25.970417909083757,0.6726838042895639,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Kepulauan Bangka Belitung,101650.0,16.839080459770116,25.970417909083757,0.6483946665286529,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Daerah Istimewa Yogyakarta,65650.0,16.400709219858143,25.970417909083757,0.6315150290331529,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Papua Barat,86900.0,15.866666666666674,25.970417909083757,0.6109515342499336,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Sulawesi Tenggara,70950.0,12.35154394299287,25.970417909083757,0.4756005077096827,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Sulawesi Utara,113750.0,10.97560975609757,25.970417909083757,0.42261968192119836,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Bali,44800.0,10.344827586206895,25.970417909083757,0.3983311944544624,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Jawa Tengah,58950.0,9.572490706319691,25.970417909083757,0.3685920935054145,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Sumatera Selatan,83750.0,9.191655801825283,25.970417909083757,0.3539279126736843,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Kalimantan Selatan,79150.0,8.573388203017828,25.970417909083757,0.3301213031315559,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Riau,98400.0,7.7175697865353055,25.970417909083757,0.2971677164977736,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Nusa Tenggara Barat,49250.0,6.948968512486431,25.970417909083757,0.2675724563544997,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Kalimantan Tengah,97200.0,6.52054794520549,25.970417909083757,0.2510759729794251,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Gorontalo,102500.0,6.493506493506485,25.970417909083757,0.2500347324497705,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Jawa Barat,67050.0,5.341712490180672,25.970417909083757,0.2056845026091122,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Kepulauan Riau,96800.0,5.274605764002183,25.970417909083757,0.20310053471096692,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,DKI Jakarta,73650.0,4.172560113154167,25.970417909083757,0.16066588253455547,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Sumatera Utara,74900.0,3.239145416953826,25.970417909083757,0.12472442408486847,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Banten,61500.0,3.187919463087252,25.970417909083757,0.12275195086376346,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Nusa Tenggara Timur,56250.0,3.0219780219780112,25.970417909083757,0.11636231779393139,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Maluku Utara,150000.0,1.6949152542372836,25.970417909083757,0.0652633030462112,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Sulawesi Selatan,46750.0,1.300108342361872,25.970417909083757,0.05006112519687752,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Bengkulu,78150.0,0.838709677419347,25.970417909083757,0.03229480866867332,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Kalimantan Utara,80650.0,0.0,25.970417909083757,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Maluku,117500.0,0.0,25.970417909083757,0.0,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Lampung,73650.0,-0.6743088334457137,25.970417909083757,-0.025964496828903876,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Sulawesi Barat,54600.0,-1.0869565217391353,25.970417909083757,-0.04185363999702704,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Nasional,73500.0,-2.1956087824351322,25.970417909083757,-0.08454268199000245,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Papua,99750.0,-6.117647058823527,25.970417909083757,-0.23556213381856048,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Jambi,73400.0,-7.029765674477517,25.970417909083757,-0.27068357925879555,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Aceh,66150.0,-7.482517482517482,25.970417909083757,-0.2881169455459666,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Kalimantan Barat,65900.0,-8.15331010452962,25.970417909083757,-0.31394604942717574,False,False,0,True,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Sulawesi Tengah,55600.0,-11.040000000000006,25.970417909083757,-0.4250990507218026,False,False,0,False,False,False,Tidak ada lonjakan
+2026-12-11,cat_7,Cabai Merah,Kalimantan Timur,60650.0,-20.45901639344262,25.970417909083757,-0.7877815622784647,False,False,0,False,False,False,Tidak ada lonjakan

@@ -1,0 +1,33 @@
+{
+  "train_end": "2025-12-31",
+  "tanggal_min": "2023-01-02",
+  "tanggal_max": "2026-12-11",
+  "pemeriksaan_kritis": {
+    "jumlah baris = jumlah baris hari kerja di tabel fakta": true,
+    "tidak ada duplikat (tanggal, komoditas, provinsi)": true,
+    "batas lonjakan (tau) ada dan > 0 untuk semua komoditas": true,
+    "indeks relatif nasional tidak kosong": true,
+    "kalender tersedia untuk semua tanggal data": true,
+    "tanggal data latih tidak kosong": true
+  },
+  "peringatan": {
+    "indeks relatif di luar 20-300": 0,
+    "seri dengan harga beku >= 20 hari": 83,
+    "baris dicurigai salah catat": 9,
+    "tanggal prakiraan tanpa kalender (mis. tahun 2027)": 1,
+    "data uji kosong (TRAIN_END >= tanggal terakhir)": 0
+  },
+  "jumlah_baris_fitur": 180250,
+  "jumlah_kolom_fitur": 48,
+  "ambang_lonjakan_pct": {
+    "cat_1": 0.769,
+    "cat_4": 2.525,
+    "cat_5": 11.851,
+    "cat_6": 3.993,
+    "cat_7": 25.97
+  },
+  "lonjakan_persen_hari": {
+    "latih": 6.8,
+    "uji": 4.39
+  }
+}
