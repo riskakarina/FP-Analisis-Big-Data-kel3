@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SERV = ROOT / "data" / "serving"
 KOMODITAS = ["Beras", "Cabai Merah", "Bawang Putih", "Telur Ayam", "Bawang Merah"]
 PERIODE = {"Harian": "harian", "Mingguan": "mingguan", "Bulanan": "bulanan"}
-PULAU = {"1": "Sumatera", "3": "Jawa", "5": "Bali & Nusa Tenggara", "6": "Kalimantan",
+PULAU = {"1": "Sumatera", "2": "Sumatera", "3": "Jawa", "5": "Bali & Nusa Tenggara", "6": "Kalimantan",
          "7": "Sulawesi", "8": "Maluku & Papua", "9": "Maluku & Papua"}
 HORIZON = {"5 hari kerja (±7 hari)": 5, "10 hari kerja (±14 hari)": 10}
 
@@ -158,3 +158,28 @@ def peringatan():
 
 def kualitas():
     return tbl("kualitas_data")
+
+
+def klaster_eval():
+    return tbl("klaster_evaluasi").set_index("k")
+
+
+def dendrogram_data():
+    """Matriks linkage (format scipy) dan nama provinsi per indeks daun."""
+    d = tbl("klaster_dendrogram")
+    n = len(d) + 1
+    nama = {}
+    for _, r in d.iterrows():
+        if r.simpul_kiri < n:
+            nama[int(r.simpul_kiri)] = r.nama_kiri
+        if r.simpul_kanan < n:
+            nama[int(r.simpul_kanan)] = r.nama_kanan
+    return d[["simpul_kiri", "simpul_kanan", "jarak", "ukuran"]].to_numpy(float), [nama[i] for i in range(n)]
+
+
+def uji_mundur(kom, prov, model, horizon, hari=45):
+    """Prakiraan masa lalu (dibuat `horizon` hari kerja sebelumnya) untuk dibandingkan dengan harga aktual."""
+    b = tbl("backtest")
+    r = b[(b.komoditas_id == kid(kom)) & (b.provinsi == prov) & (b.horizon == horizon)]
+    s = r.set_index("tanggal_target")[f"prediksi_{model}"].sort_index()
+    return s[s.index > s.index[-1] - pd.Timedelta(days=hari)]

@@ -18,6 +18,6 @@ Setelah pipeline Airflow selesai, paket ini diperbarui otomatis; cukup commit fo
 | `views.py` | Isi tiap halaman |
 | `ui.py` | CSS, format Rupiah, grafik Plotly (peta tanpa CDN, tetap tampil offline) |
 
-Tabel yang dipakai per halaman: Beranda/Peta (`wilayah_terkini`, `komoditas_terkini`, `peta_provinsi`), Komoditas (`harga_harian`),
-Prediksi (`prakiraan`, `akurasi_model`, `katalog_model`), Wilayah (`klaster_*`), Lonjakan (`status_peringatan`,
+Tabel yang dipakai per halaman: Beranda (`wilayah_terkini`, `komoditas_terkini`, `peta_provinsi`), Komoditas (`harga_harian`),
+Prediksi (`prakiraan`, `akurasi_model`, `katalog_model`, `backtest`), Peta & Wilayah (`wilayah_terkini`, `klaster_provinsi`, `klaster_evaluasi`, `klaster_dendrogram`, `klaster_ringkasan`), Lonjakan (`status_peringatan`,
 `lonjakan_episode`, `efek_hari_besar`), Dapur Data (`kualitas_data`, `info_pembaruan`, `load_manifest.json`).

@@ -8,6 +8,7 @@ import streamlit as st
 HIJAU, GELAP, ORANYE, EMAS, SAGE, ABU = "#2F4A3A", "#22372B", "#D4704A", "#E2B95A", "#7E9C82", "#6B7268"
 STATUS_WARNA = {"Normal": "#7E9C82", "Waspada": "#E2B95A", "Siaga": "#B23A2E",
                 "Tidak update": "#8A9488", "Tanpa data": "#3A4B40"}
+CLUSTER_WARNA = ["#4F8FB0", "#D4704A", "#E2B95A", "#A67FB0", "#7E9C82", "#C0504D"]
 TINGKAT_WARNA = ["#7E9C82", "#B9CDAE", "#E8CB78", "#DB9A5B", "#B9553A"]
 CFG = {"displayModeBar": False}
 # latar peta polos (tanpa tile/CDN, jadi tetap tampil offline)
@@ -60,7 +61,10 @@ h3.sec{font-size:1.6rem;margin:.1rem 0 .6rem;padding:0}
 .flow div b{display:block;color:#2F4A3A}
 .flow div.on{background:#2F4A3A;color:#DDE5D8}.flow div.on b{color:#fff}
 [class*="st-key-dark"]{background:#2F4A3A!important;border-radius:14px}
+[class*="st-key-dark"]{color:#EEF1EA}
 [class*="st-key-dark"] h3,[class*="st-key-dark"] p,[class*="st-key-dark"] label{color:#fff!important}
+[class*="st-key-dark"] .muted{color:#B9C4B6}
+[class*="st-key-dark"] .badge{color:#fff}
 """
 
 
@@ -121,32 +125,40 @@ def style(fig, h=340, dark=False):
     return fig
 
 
-def fig_tren(s, fc=None, h=360, ekstrem=True, band=None):
+def fig_tren(s, fc=None, h=360, ekstrem=True, band=None, bt=None, legend=False):
     fig = go.Figure(go.Scatter(x=s.index, y=s.values, mode="lines", line=dict(color=HIJAU, width=2.5),
-                               fill="tozeroy", fillcolor="rgba(47,74,58,.08)",
+                               fill="tozeroy", fillcolor="rgba(47,74,58,.08)", name="Aktual",
                                hovertemplate="%{x|%d %b %Y}<br>Rp %{y:,.0f}<extra></extra>"))
     semua = [s]
     if fc is not None and len(fc):
         fig.add_scatter(x=[s.index[-1], *fc.index], y=[s.iloc[-1], *fc.values], mode="lines",
-                        line=dict(color=ORANYE, width=2.5, dash="dash"),
+                        line=dict(color=ORANYE, width=2.5, dash="dash"), name="Prakiraan ke depan",
                         hovertemplate="Prakiraan %{x|%d %b}<br>Rp %{y:,.0f}<extra></extra>")
         fig.add_vrect(x0=s.index[-1], x1=fc.index[-1], fillcolor=ORANYE, opacity=.08, line_width=0)
         semua.append(fc)
         if band is not None:
-            fig.add_scatter(x=fc.index, y=band[1].values, mode="lines", line_width=0, hoverinfo="skip")
-            fig.add_scatter(x=fc.index, y=band[0].values, mode="lines", line_width=0, fill="tonexty",
+            fig.add_scatter(x=fc.index, y=band[1].values, mode="lines", line_width=0, hoverinfo="skip", showlegend=False)
+            fig.add_scatter(x=fc.index, y=band[0].values, mode="lines", line_width=0, fill="tonexty", name="Rentang 80%",
                             fillcolor="rgba(212,112,74,.18)", hoverinfo="skip")
             semua += list(band)
+    if bt is not None and len(bt):
+        fig.add_scatter(x=bt.index, y=bt.values, mode="lines", name="Prakiraan (uji mundur)",
+                        line=dict(color="#7A5FA8", width=2, dash="dot"),
+                        hovertemplate="Prakiraan untuk %{x|%d %b}<br>Rp %{y:,.0f}<extra></extra>")
+        semua.append(bt)
     if ekstrem:
         for i, nama, warna, pos in [(s.idxmax(), "Tertinggi", ORANYE, "top center"),
                                     (s.idxmin(), "Terendah", SAGE, "bottom center")]:
             fig.add_scatter(x=[i], y=[s[i]], mode="markers+text", marker=dict(color=warna, size=9),
-                            text=[f"<b>{nama} {rp(s[i])}</b>"], textposition=pos, hoverinfo="skip")
+                            text=[f"<b>{nama} {rp(s[i])}</b>"], textposition=pos, hoverinfo="skip", showlegend=False)
     v = pd.concat(semua)
     pad = (v.max() - v.min()) * .18 or v.max() * .01
     fig.update_xaxes(tickformat="%d %b" if (v.index.max() - v.index.min()).days < 120 else "%b %Y")
     fig.update_yaxes(range=[v.min() - pad, v.max() + pad], tickprefix="Rp ", tickformat=",.0f")
-    return style(fig, h)
+    fig = style(fig, h)
+    if legend:
+        fig.update_layout(showlegend=True, legend=dict(orientation="h", y=1.1, x=0, title=None))
+    return fig
 
 
 def fig_perubahan(s, h=260):
@@ -173,7 +185,12 @@ def fig_spark(s, h=70):
 def fig_peta(d, geo, mode, pilih=None, h=470, zoom=3.4):
     """d: satu baris per provinsi di peta (kolom geo_id, provinsi, harga, perubahan, kelas_harga, status, status_data)."""
     d = d.copy()
-    if mode == "Status peringatan":
+    if mode.startswith("Klaster"):
+        d["kelas"] = d["kl_kmeans" if "K-Means" in mode else "kl_ahc"].fillna("Tanpa data")
+        nm = sorted(x for x in d.kelas.unique() if x != "Tanpa data")
+        cmap = {x: CLUSTER_WARNA[int(x.split()[-1]) - 1] for x in nm} | {"Tanpa data": STATUS_WARNA["Tanpa data"]}
+        order = nm + ["Tanpa data"]
+    elif mode == "Status peringatan":
         d["kelas"] = d.status.fillna("Tanpa data")
         cmap, order = STATUS_WARNA, ["Normal", "Waspada", "Siaga", "Tanpa data"]
     else:
@@ -197,4 +214,24 @@ def fig_peta(d, geo, mode, pilih=None, h=470, zoom=3.4):
     fig.update_layout(height=h, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor=GELAP, separators=",.",
                       font=dict(family="Inter, sans-serif", color="#E9EFE6"),
                       legend=dict(orientation="h", y=0.01, x=0.01, title=None, bgcolor="rgba(34,55,43,.85)", font=dict(color="#E9EFE6", size=12)))
+    return fig
+
+
+def fig_dendrogram(Z, nama, klaster, k, h=640):
+    """Dendrogram AHC horizontal. klaster: {provinsi: nomor klaster}; cabang diwarnai bila seluruh daunnya satu klaster."""
+    from scipy.cluster.hierarchy import dendrogram
+    n = len(nama)
+    potong = (Z[-k, 2] + Z[-(k - 1), 2]) / 2
+    dd = dendrogram(Z, labels=nama, no_plot=True)
+    ivl = dd["ivl"]
+    fig = go.Figure()
+    for ic, dc in zip(dd["icoord"], dd["dcoord"]):
+        isi = {klaster.get(ivl[i]) for i in range(n) if min(ic) <= 5 + 10 * i <= max(ic)}
+        warna = CLUSTER_WARNA[int(isi.pop()) - 1] if len(isi) == 1 and None not in isi else "#8A9488"
+        fig.add_scatter(x=dc, y=ic, mode="lines", line=dict(color=warna, width=2), hoverinfo="skip", showlegend=False)
+    fig.add_vline(x=potong, line_dash="dash", line_color=ABU, annotation_text=f"potong di k = {k}", annotation_position="top")
+    fig.update_yaxes(tickmode="array", tickvals=[5 + 10 * i for i in range(n)], ticktext=ivl, autorange="reversed", showgrid=False)
+    fig.update_xaxes(title="Jarak penggabungan")
+    fig = style(fig, h)
+    fig.update_layout(margin=dict(l=4, r=4, t=40, b=4))
     return fig

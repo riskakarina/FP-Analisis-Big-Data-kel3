@@ -12,18 +12,27 @@ IKON = {"Normal": "🟢 Normal", "Waspada": "🟡 Waspada", "Siaga": "🔴 Siaga
 LABEL_P = {"harian": "hari sebelumnya", "mingguan": "pekan lalu", "bulanan": "bulan lalu"}
 
 
+MODE_PETA = ["Tingkat harga", "Status peringatan", "Klaster K-Means", "Klaster AHC"]
+
+
 def _peta_mode(key, default):
-    return st.segmented_control("Tampilan peta", ["Tingkat harga", "Status peringatan"], default=default,
+    return st.segmented_control("Tampilan peta", MODE_PETA[:2], default=default,
                                 key=key, label_visibility="collapsed") or default
 
 
 def _peta(kom, p, pilih=None, mode="Tingkat harga", h=470, zoom=3.4):
     d = core.peta_df(kom)
     d["perubahan"] = d[f"perubahan_{p}_pct"]
+    cp, _ = core.klaster()
+    for kol, src in (("kl_kmeans", "klaster_kmeans"), ("kl_ahc", "klaster_hierarki")):
+        d[kol] = d.provinsi.map(cp.set_index("provinsi")[src].map(lambda q: f"Klaster {q}"))
     ui.chart(ui.fig_peta(d, core.geojson(), mode, pilih=pilih, h=h, zoom=zoom))
     n_stale = int((d.status_data == "Tidak update").sum())
-    st.caption(f"Abu-abu: harga tidak update ({n_stale} provinsi; harga diimputasi atau beku). "
-               "Gelap: provinsi tanpa data harga di PIHPS.")
+    if mode.startswith("Klaster"):
+        st.caption("Warna = klaster provinsi (dibentuk dari harga dan volatilitas lima komoditas). Gelap: provinsi tanpa data.")
+    else:
+        st.caption(f"Abu-abu: harga tidak update ({n_stale} provinsi; harga diimputasi atau beku). "
+                   "Gelap: provinsi tanpa data harga di PIHPS.")
 
 
 def _cek_pipeline():
@@ -44,6 +53,8 @@ def beranda():
     <span><b>{n}</b> observasi harga</span><span>{tgl(inf.riwayat_mulai)} – {tgl(inf.tanggal_data_terakhir)}</span>
     <span>Dimuat <b>{inf.dimuat_pada.strftime("%d-%m-%Y %H:%M")}</b></span></div></div>""")
 
+    slot_komoditas = st.container()  # diisi di bawah, setelah filter periode dibaca; tampil tepat di bawah banner
+
     with st.container(border=True):
         a, b, c = st.columns([2.2, 1, 1], vertical_alignment="bottom")
         a.markdown("### Dashboard kondisi nasional\nPantau harga dan risiko pangan di 34 provinsi")
@@ -55,7 +66,7 @@ def beranda():
     s = core.seri(kom, "Nasional", 30)
     chg = kt[f"perubahan_{p}_pct"]
 
-    c1, c2 = st.columns([1, 1.6])
+    c1, c2 = st.columns([1.3, 1])
     posisi = (kt.harga_nasional_rp - s.min()) / ((s.max() - s.min()) or 1) * 100
     kata = {"naik": "Naik", "turun": "Turun", "tetap": "Tetap"}[kt[f"arah_{p}"]]
     c1.markdown(f"""<div class="card sand"><h3>Harga pangan nasional</h3><span class="muted">{kom} · per kg</span>
@@ -66,107 +77,45 @@ def beranda():
     <div class="bar" style="background:linear-gradient(90deg,#9DB08F,#E2B95A,#D4704A);position:relative">
     <div style="position:absolute;left:{posisi:.0f}%;width:4px;height:100%;background:#2F4A3A"></div></div>
     <span class="muted">Rentang 30 hari terakhir · rata-rata {rp(s.mean())}</span></div>""", unsafe_allow_html=True)
-    with c2.container(border=True):
-        ui.section("Perubahan harga", f"{tgl(s.index[0])} → {tgl(s.index[-1])} · setiap 3 hari kerja")
-        ui.chart(ui.fig_perubahan(core.agregasi(s)))
-
-    c1, c2 = st.columns([1, 1.6])
-    aktif = int(kt.n_waspada + kt.n_siaga)
     seg = "".join(f'<div style="flex:{kt[f"n_{k.lower()}"]};background:{ui.STATUS_WARNA[k]}"></div>' for k in IKON)
     leg = " ".join(f'<span class="muted">■ {k} <b>{int(kt[f"n_{k.lower()}"])}</b></span>' for k in IKON)
-    c1.markdown(f"""<div class="card"><h3>Peringatan aktif</h3><div class="big up">{aktif}</div>
+    c2.markdown(f"""<div class="card"><h3>Peringatan aktif</h3><div class="big up">{int(kt.n_waspada + kt.n_siaga)}</div>
     <span class="muted">dari {int(kt.n_provinsi)} provinsi berstatus Waspada atau Siaga
     (status nasional: <b>{kt.status_nasional}</b>).</span><div class="bar">{seg}</div>{leg}</div>""", unsafe_allow_html=True)
-    ada = w.groupby("pulau").size()
-    rows = "".join(f'<div class="row"><span>{pl}</span><span style="color:#2F4A3A">{"■" * v}</span><b>{v}</b></div>'
-                   for pl, v in ada.items())
-    c2.markdown(f"""<div class="card"><h3>Cakupan wilayah</h3><div style="display:flex;gap:2rem;flex-wrap:wrap">
-    <div><div class="big">{len(w)}</div><span class="muted">provinsi dengan data harga<br>
-    ({len(core.tbl('dim_provinsi'))} provinsi di peta)</span></div>
-    <div style="flex:1;min-width:260px">{rows}</div></div></div>""", unsafe_allow_html=True)
 
+    tinggi = 680  # kotak peta dan kotak kenaikan tertinggi sama tinggi
     c1, c2 = st.columns([2.3, 1])
-    with c1.container(border=True):
+    with c1.container(border=True, height=tinggi):
         h1, h2 = st.columns([1.6, 1])
         with h1:
             ui.section("Peta kondisi harga", f"{kom} di {len(w)} provinsi")
         with h2:
             mode = _peta_mode("b_map", "Status peringatan")
-        _peta(kom, p, mode=mode)
-    naik = w[w[f"arah_{p}"] == "naik"].nlargest(5, f"perubahan_{p}_pct")
+        _peta(kom, p, mode=mode, h=500)
+    naik = w[w[f"arah_{p}"] == "naik"].nlargest(8, f"perubahan_{p}_pct")
     items = "".join(f'<div class="row"><div><b>{x.provinsi}</b><br><span class="muted">{kom} · {rp(x.harga)}</span></div>'
                     f'<div style="text-align:right">{ui.badge(x.status)}<br><b>{pct(x[f"perubahan_{p}_pct"])}</b></div></div>'
                     for _, x in naik.iterrows())
-    c2.markdown(f'<div class="card dark"><div class="eyebrow">Pantau lonjakan</div><h3>Kenaikan tertinggi · {per.lower()}</h3>'
-                f'{items or "<p>Tidak ada provinsi yang naik.</p>"}</div>', unsafe_allow_html=True)
+    with c2.container(border=True, height=tinggi, key="dark_naik"):
+        html(f'<h3 class="sec">Kenaikan tertinggi · {per.lower()}</h3>{items or "<p>Tidak ada provinsi yang naik.</p>"}')
 
-    c1, c2 = st.columns([1.6, 1])
-    with c1.container(border=True):
+    with st.container(border=True):
         fc, mdl = core.prakiraan(kom, "Nasional", horizon=5)
-        ui.section("Tren nasional", f"Pergerakan harga {kom}")
+        ui.section("Tren nasional", f"Pergerakan dan Prediksi Harga {kom}")
         ui.chart(ui.fig_tren(s, fc.yhat, band=(fc.yhat_bawah, fc.yhat_atas)))
         st.caption(f"Garis putus-putus: prakiraan 5 hari kerja sampai {tgl(fc.index[-1])} dengan rentang 80% "
                    f"(model {core.katalog_model().nama_tampil[mdl]}).")
-    with c2.container(border=True):
-        ui.section("Ranking wilayah", "Harga tertinggi")
-        top = w.sort_values("harga", ascending=False).head(6)
-        html("".join(f'<div class="row"><div style="flex:1"><b>{i}. {x.provinsi}</b>'
-                     f'<div class="bar" style="margin:.3rem 0;height:5px"><div style="flex:{x.harga / top.harga.max():.3f};background:#C9B46A"></div>'
-                     f'<div style="flex:{1 - x.harga / top.harga.max() + .02:.3f}"></div></div></div>'
-                     f'<div style="text-align:right;margin-left:1rem"><b>{rp(x.harga)}</b><br>'
-                     f'<span class="{arah(x[f"perubahan_{p}_pct"])}">{pct(x[f"perubahan_{p}_pct"])}</span></div></div>'
-                     for i, (_, x) in enumerate(top.iterrows(), 1)))
 
-    with st.container(border=True):
-        ui.section("5 komoditas utama", f"Ringkasan komoditas · perubahan {per.lower()}")
+    with slot_komoditas, st.container(border=True):
+        ui.section("5 komoditas utama", "Perubahan Harga Rata-rata Nasional")
         for col, k in zip(st.columns(5), core.KOMODITAS):
             r = core.kartu().loc[k]
             with col.container(border=True):
-                html(f'<b>{k}</b><br><span class="muted">{rp(r.harga_nasional_rp)}/kg</span><br>'
-                     f'<b class="{arah(r[f"perubahan_{p}_pct"])}">{pct(r[f"perubahan_{p}_pct"])}</b>')
+                html(f"<b>{k}</b>")
                 ui.chart(ui.fig_spark(core.seri(k, "Nasional", 30)), key=f"sp_{k}")
-
-
-# ------------------------------------------------------------------ Peta Pangan
-def peta():
-    ui.page_head("Geospasial", "Peta Harga Pangan Indonesia",
-                 "Eksplorasi harga di 34 provinsi berdasarkan komoditas dan periode perubahan pilihan.")
-    with st.container(border=True):
-        a, b, c = st.columns(3)
-        kom = a.selectbox("Komoditas", core.KOMODITAS, key="p_kom")
-        w = core.wilayah(kom)
-        daftar = sorted(w.provinsi)
-        pv = b.selectbox("Provinsi", daftar, index=daftar.index("Jawa Barat") if "Jawa Barat" in daftar else 0, key="p_prov")
-        per = c.selectbox("Perubahan harga", list(core.PERIODE), index=2, key="p_per")
-    p = core.PERIODE[per]
-    x = w[w.provinsi == pv].iloc[0]
-    kt = core.kartu().loc[kom]
-    with st.container(border=True):
-        h1, h2 = st.columns([1.6, 1])
-        with h1:
-            ui.section("Sebaran kondisi harga", f"{kom} · per provinsi")
-        with h2:
-            mode = _peta_mode("p_map", "Tingkat harga")
-        _peta(kom, p, pilih=x.geo_id, mode=mode, h=560, zoom=3.8)
-
-    c1, c2, c3, c4 = st.columns([1, 1, 1.2, 1.3])
-    c1.markdown(f'<div class="card"><div class="eyebrow">Provinsi terpilih</div><h3>{pv}</h3>{ui.badge(x.status)}'
-                f'<p class="muted">{x.klaster_label}</p></div>', unsafe_allow_html=True)
-    c2.markdown(f'<div class="card"><span class="muted">Harga terkini · {kom}</span><div class="big">{rp(x.harga)}</div>'
-                f'<span class="muted">per kg, {tgl(x.tanggal)} · {x.status_data}</span></div>', unsafe_allow_html=True)
-    c3.markdown(f"""<div class="card">
-    <div class="row"><span>Perubahan {per.lower()}</span><b class="{arah(x[f'perubahan_{p}_pct'])}">{pct(x[f'perubahan_{p}_pct'])}</b></div>
-    <div class="row"><span>vs nasional {rp(x.harga_nasional)}</span><b class="{arah(x.selisih_vs_nasional_pct)}">{pct(x.selisih_vs_nasional_pct)}</b></div>
-    <div class="row"><span>Peringkat harga</span><b>#{x.rank_termahal} dari {x.jumlah_wilayah}</b></div></div>""", unsafe_allow_html=True)
-    with c4.container(border=True):
-        html("<b>Tren 90 hari</b>")
-        ui.chart(ui.fig_spark(core.seri(kom, pv, 90), h=110), key="p_spark")
-    naik = w.nlargest(1, f"perubahan_{p}_pct").iloc[0]
-    ui.kpis([("Harga tertinggi", kt.provinsi_termahal, rp(kt.harga_tertinggi), ""),
-             ("Harga terendah", kt.provinsi_termurah, rp(kt.harga_terendah), ""),
-             (f"Kenaikan terbesar · {per.lower()}", naik.provinsi, pct(naik[f"perubahan_{p}_pct"]), "")], "sand")
-    if x.catatan_kualitas == x.catatan_kualitas and x.catatan_kualitas:
-        st.caption(f"Catatan kualitas {pv}: {x.catatan_kualitas}.")
+                html(f'<span class="muted">{rp(r.harga_nasional_rp)}/kg</span><br>'
+                     f'<b class="{arah(r[f"perubahan_{p}_pct"])}">{pct(r[f"perubahan_{p}_pct"])}</b> '
+                     f'<span class="muted">{per.lower()}</span>')
 
 
 # ------------------------------------------------------------------ Jelajah Komoditas
@@ -200,20 +149,30 @@ def komoditas():
     c1, c2 = st.columns(2)
     with c1.container(border=True, key="dark_cmp"):
         ui.section("Perbandingan komoditas", "Perubahan harga · 12 bulan terakhir")
+
         def y1(c):
-            n = core.seri(c); return (n.iloc[-1] / n[n.index <= n.index[-1] - pd.Timedelta(days=365)].iloc[-1] - 1) * 100
+            n = core.seri(c)
+            return (n.iloc[-1] / n[n.index <= n.index[-1] - pd.Timedelta(days=365)].iloc[-1] - 1) * 100
         cmp = pd.Series({c: y1(c) for c in core.KOMODITAS})[::-1]
         fig = go.Figure(go.Bar(x=cmp.values, y=cmp.index, orientation="h", text=[pct(v) for v in cmp],
-                               textposition="outside", marker_color=[ui.ORANYE if v >= 0 else "#A9C29E" for v in cmp]))
+                               textposition="outside", textfont=dict(color="#FFFFFF"),
+                               marker_color=[ui.ORANYE if v >= 0 else "#A9C29E" for v in cmp]))
         fig.update_xaxes(visible=False, range=[min(0, cmp.min() * 1.4), cmp.max() * 1.35])
-        ui.chart(ui.style(fig, 290, dark=True))
-    with c2.container(border=True):
-        ui.section("Riwayat perubahan", f"Perubahan antartitik data · {kom}")
-        ui.chart(ui.fig_perubahan(s, 290))
+        fig = ui.style(fig, 300, dark=True)
+        fig.update_yaxes(tickfont=dict(color="#FFFFFF", size=13))
+        ui.chart(fig)
+    with c2:
+        urut = kt.sort_values("rank_naik_bulanan")
+        baris = "".join(
+            f'<div class="row"><div><b>{i}. {n}</b><br><span class="muted">{rp(r.harga_nasional_rp)}/kg</span></div>'
+            f'<div style="text-align:right">{ui.badge(r.status_nasional)}<br>'
+            f'<b class="{arah(r.perubahan_bulanan_pct)}">{pct(r.perubahan_bulanan_pct)}</b></div></div>'
+            for i, (n, r) in enumerate(urut.iterrows(), 1))
+        html(f'<div class="card sand"><div class="eyebrow">Perubahan harga bulanan</div><h3>Peringkat Komoditas</h3>{baris}'
+             f'<p class="muted">Urut dari kenaikan terbesar ke terkecil. Badge: status peringatan nasional.</p></div>')
 
     w = core.wilayah(kom)
-    c1, c2 = st.columns(2)
-    with c1.container(border=True):
+    with st.container(border=True):
         ui.section("Variasi regional", f"Sebaran harga {len(w)} provinsi")
         fig = px.strip(w, x="harga", hover_name="provinsi", color_discrete_sequence=[ui.SAGE])
         fig.update_traces(marker_size=11, hovertemplate="%{hovertext}<br>Rp %{x:,.0f}<extra></extra>")
@@ -224,17 +183,6 @@ def komoditas():
         ui.kpis([("Selisih tertinggi–terendah", rp(k.harga_tertinggi - k.harga_terendah), f"disparitas {k.disparitas_pct:.0f}%", ""),
                  ("Median provinsi", rp(w.harga.median()), "", ""),
                  ("Di atas nasional", f"{int(k.n_wilayah_di_atas_nasional)} dari {len(w)}", "provinsi", "")])
-    with c2:
-        def daftar(d):
-            return "".join(f'<div class="row"><span>{x.provinsi}</span><span><b>{rp(x.harga)}</b> '
-                           f'<span class="{arah(x.selisih_vs_nasional_pct)}">{pct(x.selisih_vs_nasional_pct)}</span></span></div>'
-                           for _, x in d.iterrows())
-        html(f"""<div class="card sand"><div class="eyebrow">Wilayah ekstrem</div><h3>Tertinggi dan terendah</h3>
-        <b>Harga tertinggi</b>{daftar(w.nsmallest(5, 'rank_termahal'))}<br><b>Harga terendah</b>{daftar(w.nsmallest(5, 'rank_termurah'))}
-        <p class="muted">Selisih terhadap rata-rata nasional {rp(k.harga_nasional_rp)}.</p></div>""")
-    ui.kpis([("Episode lonjakan historis", f"{int(k.n_episode)}", f"batas lonjakan {k.batas_atas_tau_pct:.1f}% / 5 hari", ""),
-             ("Provinsi paling sering", k.provinsi_paling_sering, "", ""), ("Bulan tersering", k.bulan_tersering, "", ""),
-             ("Menjelang hari besar", f"{k.porsi_episode_menjelang_hari_besar_pct:.0f}%", "dari seluruh episode", "")], "sand")
 
 
 # ------------------------------------------------------------------ Prediksi
@@ -253,11 +201,13 @@ def prediksi():
     fc, model = core.prakiraan(kom, wil, model, hz)
     s = core.seri(kom, wil, 45)
     ak = core.akurasi(kom, wil, hz)
+    bt = core.uji_mundur(kom, wil, model, hz)
     c1, c2 = st.columns([2.2, 1])
     with c1.container(border=True):
         ui.section(f"{kat.nama_tampil[model]} · {hz} hari kerja", f"Historis & prakiraan {kom}")
-        ui.chart(ui.fig_tren(s, fc.yhat, h=430, band=(fc.yhat_bawah, fc.yhat_atas)))
-        st.caption("Area oranye: rentang prakiraan 80%. " + kat.deskripsi[model])
+        ui.chart(ui.fig_tren(s, fc.yhat, h=430, band=(fc.yhat_bawah, fc.yhat_atas), bt=bt, legend=True))
+        st.caption(f"Garis ungu putus-putus: prakiraan model yang dibuat {hz} hari kerja sebelumnya (uji mundur), "
+                   "dibandingkan dengan harga aktual (garis hijau). Area oranye: rentang prakiraan 80%. " + kat.deskripsi[model])
     ch = fc.perubahan_pct.iloc[-1]
     arah_txt = "naik" if ch > .5 else "turun" if ch < -.5 else "stabil"
     a_m = ak.loc[model] if model in ak.index else None
@@ -282,55 +232,114 @@ def prediksi():
                                    "Bawah (80%)": fc.yhat_bawah.map(rp), "Atas (80%)": fc.yhat_atas.map(rp)}), hide_index=True)
 
 
-# ------------------------------------------------------------------ Jelajah Wilayah
+# ------------------------------------------------------------------ Peta & Wilayah
 def wilayah():
-    ui.page_head("Perbandingan wilayah", "Analisis 34 Provinsi",
-                 "Bandingkan karakter harga, volatilitas, dan kelompok wilayah secara transparan.")
-    urutan = {"Harga tertinggi": ("harga", False), "Harga terendah": ("harga", True),
-              "Kenaikan terbesar (bulanan)": ("perubahan_bulanan_pct", False), "Volatilitas tertinggi": ("volatilitas_20h_pct", False)}
+    ui.page_head("Geospasial & perbandingan wilayah", "Peta & Analisis Wilayah",
+                 "Peta harga, klaster wilayah (K-Means dan AHC), dan perbandingan 34 provinsi dalam satu halaman.")
     with st.container(border=True):
         a, b, c = st.columns(3)
         kom = a.selectbox("Komoditas", core.KOMODITAS, key="w_kom")
-        urut = b.selectbox("Urutkan", list(urutan), key="w_urut")
-        cari = c.text_input("Cari provinsi", placeholder="Ketik nama provinsi…", key="w_cari")
-    col, asc = urutan[urut]
-    w = core.wilayah(kom).sort_values(col, ascending=asc)
-    if cari:
-        w = w[w.provinsi.str.contains(cari, case=False)]
+        w = core.wilayah(kom)
+        daftar = sorted(w.provinsi)
+        pv = b.selectbox("Provinsi", daftar, index=daftar.index("Jawa Barat") if "Jawa Barat" in daftar else 0, key="w_prov")
+        per = c.selectbox("Perubahan harga", list(core.PERIODE), index=2, key="w_per")
+    p = core.PERIODE[per]
+    x = w[w.provinsi == pv].iloc[0]
+    kt = core.kartu().loc[kom]
     cp, cr = core.klaster()
+    kp = cp.set_index("provinsi")
+    k_n = int(cp.k.iloc[0])
 
-    c1, c2 = st.columns([1.5, 1])
-    with c1.container(border=True):
-        ui.section("Peringkat provinsi", f"{kom} · {urut.lower()}")
-        t = w.head(10)[::-1]
-        teks = t[col].map(rp) if col == "harga" else t[col].map(lambda v: pct(v, 2))
-        fig = go.Figure(go.Bar(x=t[col], y=t.provinsi, orientation="h", text=teks, textposition="outside", marker_color=ui.EMAS))
-        fig.update_xaxes(visible=False, range=[t[col].min() * .9 if col == "harga" else min(0, t[col].min() * 1.3), t[col].max() * 1.18])
-        ui.chart(ui.style(fig, 380))
-    with c2.container(border=True):
-        ui.section("Regional clustering", "Kelompok karakteristik harga")
-        sl = kom.lower().replace(" ", "_")
-        fig = px.scatter(cp, x=f"level_{sl}", y=f"vol_{sl}", color="klaster_label", hover_name="provinsi",
-                         color_discrete_sequence=[ui.HIJAU, ui.ORANYE, ui.EMAS, "#8A6A8F", ui.SAGE])
-        fig.update_traces(marker_size=10)
-        fig = ui.style(fig, 330)
-        fig.update_layout(showlegend=True, legend=dict(orientation="h", y=-0.3, title=None))
-        fig.update_xaxes(title=f"Harga {kom} relatif nasional")
-        fig.update_yaxes(title="Volatilitas")
-        ui.chart(fig)
-        st.caption(f"K-Means, k = {int(cp.k.iloc[0])}. Klaster dibentuk dari harga dan volatilitas kelima komoditas, "
-                   f"bukan {kom} saja. Silhouette rata-rata {cp.silhouette.mean():.2f}"
-                   f"{' (struktur klaster lemah; tafsirkan hati-hati)' if cp.silhouette.mean() < .25 else ''}.")
-    with st.expander("Anggota tiap klaster"):
+    with st.container(border=True):
+        h1, h2 = st.columns([1.2, 1.6])
+        with h1:
+            ui.section("Sebaran kondisi", f"{kom} · per provinsi")
+        with h2:
+            mode = st.segmented_control("Tampilan peta", MODE_PETA, default="Tingkat harga", key="w_map",
+                                        label_visibility="collapsed") or "Tingkat harga"
+        _peta(kom, p, pilih=x.geo_id, mode=mode, h=560, zoom=3.8)
+
+    c1, c2, c3, c4 = st.columns([1, 1, 1.2, 1.3])
+    km, ah = kp.klaster_kmeans.get(pv), kp.klaster_hierarki.get(pv)
+    c1.markdown(f'<div class="card"><div class="eyebrow">Provinsi terpilih</div><h3>{pv}</h3>{ui.badge(x.status)}'
+                f'<p class="muted">K-Means: klaster {km} · AHC: klaster {ah}<br>{x.klaster_label}</p></div>', unsafe_allow_html=True)
+    c2.markdown(f'<div class="card"><span class="muted">Harga terkini · {kom}</span><div class="big">{rp(x.harga)}</div>'
+                f'<span class="muted">per kg, {tgl(x.tanggal)} · {x.status_data}</span></div>', unsafe_allow_html=True)
+    c3.markdown(f"""<div class="card">
+    <div class="row"><span>Perubahan {per.lower()}</span><b class="{arah(x[f'perubahan_{p}_pct'])}">{pct(x[f'perubahan_{p}_pct'])}</b></div>
+    <div class="row"><span>vs nasional {rp(x.harga_nasional)}</span><b class="{arah(x.selisih_vs_nasional_pct)}">{pct(x.selisih_vs_nasional_pct)}</b></div>
+    <div class="row"><span>Peringkat harga</span><b>#{x.rank_termahal} dari {x.jumlah_wilayah}</b></div></div>""", unsafe_allow_html=True)
+    with c4.container(border=True):
+        html("<b>Tren 90 hari</b>")
+        ui.chart(ui.fig_spark(core.seri(kom, pv, 90), h=110), key="w_spark")
+    naik = w.nlargest(1, f"perubahan_{p}_pct").iloc[0]
+    ui.kpis([("Harga tertinggi", kt.provinsi_termahal, rp(kt.harga_tertinggi), ""),
+             ("Harga terendah", kt.provinsi_termurah, rp(kt.harga_terendah), ""),
+             (f"Kenaikan terbesar · {per.lower()}", naik.provinsi, pct(naik[f"perubahan_{p}_pct"]), "")], "sand")
+
+    # ---------------- clustering: K-Means dan AHC
+    ev = core.klaster_eval().loc[k_n]
+    selaras = int(cp.hierarki_selaras_kmeans.sum())
+    ui.section("Clustering wilayah", f"K-Means dan Agglomerative Hierarchical Clustering (k = {k_n})")
+    ui.kpis([("Jumlah klaster (k)", str(k_n), "dipilih otomatis dari evaluasi", ""),
+             ("Silhouette K-Means", f"{ev.silhouette_kmeans:.2f}", f"Davies-Bouldin {ev.davies_bouldin_kmeans:.2f}", ""),
+             ("Silhouette AHC", f"{ev.silhouette_hierarki:.2f}", "linkage hierarkis", ""),
+             ("Kesesuaian AHC vs K-Means", f"{selaras} dari {len(cp)}", f"provinsi sama · ARI {ev.ari_hierarki_vs_kmeans:.2f}", "")])
+    sl = kom.lower().replace(" ", "_")
+    c1, c2 = st.columns(2)
+    for col, nama, kolom in [(c1, "K-Means", "klaster_kmeans"), (c2, "AHC", "klaster_hierarki")]:
+        with col.container(border=True):
+            ui.section("Metode", nama)
+            d = cp.assign(kl=cp[kolom].map(lambda v: f"Klaster {v}"))
+            fig = px.scatter(d, x=f"level_{sl}", y=f"vol_{sl}", color="kl", hover_name="provinsi",
+                             category_orders={"kl": sorted(d.kl.unique())},
+                             color_discrete_map={f"Klaster {i}": ui.CLUSTER_WARNA[i - 1] for i in range(1, 7)})
+            fig.update_traces(marker_size=11)
+            fig = ui.style(fig, 340)
+            fig.update_layout(showlegend=True, legend=dict(orientation="h", y=-0.3, title=None))
+            fig.update_xaxes(title=f"Harga {kom} relatif nasional")
+            fig.update_yaxes(title="Volatilitas")
+            ui.chart(fig, key=f"sc_{nama}")
+            n = cp[kolom].value_counts().sort_index()
+            st.caption("Anggota: " + ", ".join(f"klaster {i} = {v}" for i, v in n.items()) + " provinsi.")
+    with st.container(border=True):
+        ui.section("Dendrogram", "Hasil Agglomerative Hierarchical Clustering (AHC)")
+        Z, nama = core.dendrogram_data()
+        ui.chart(ui.fig_dendrogram(Z, nama, kp.klaster_hierarki.to_dict(), k_n))
+        st.caption("Garis putus-putus menunjukkan titik pemotongan dendrogram menjadi "
+                   f"{k_n} klaster; warna cabang sama dengan warna klaster pada peta dan grafik. Cabang abu-abu "
+                   "menggabungkan provinsi dari klaster berbeda.")
+    st.caption(f"Klaster dibentuk dari harga dan volatilitas kelima komoditas, bukan {kom} saja. Penomoran klaster AHC "
+               f"diselaraskan dengan K-Means. Silhouette rata-rata {cp.silhouette.mean():.2f}"
+               f"{' (struktur klaster lemah; tafsirkan hati-hati)' if cp.silhouette.mean() < .25 else ''}.")
+    with st.expander("Profil dan anggota tiap klaster (K-Means)"):
         st.dataframe(cr[["klaster", "label", "n_provinsi", "provinsi", "komoditas_pembeda"]], hide_index=True)
 
+    # ---------------- peringkat & tabel provinsi
+    urutan = {"Harga tertinggi": ("harga", False), "Harga terendah": ("harga", True),
+              "Kenaikan terbesar (bulanan)": ("perubahan_bulanan_pct", False), "Volatilitas tertinggi": ("volatilitas_20h_pct", False)}
+    with st.container(border=True):
+        a, b = st.columns(2)
+        urut = a.selectbox("Urutkan", list(urutan), key="w_urut")
+        cari = b.text_input("Cari provinsi", placeholder="Ketik nama provinsi…", key="w_cari")
+    col, asc = urutan[urut]
+    t = w.sort_values(col, ascending=asc)
+    if cari:
+        t = t[t.provinsi.str.contains(cari, case=False)]
+    with st.container(border=True):
+        ui.section("Peringkat provinsi", f"{kom} · {urut.lower()}")
+        top = t.head(10)[::-1]
+        teks = top[col].map(rp) if col == "harga" else top[col].map(lambda v: pct(v, 2))
+        fig = go.Figure(go.Bar(x=top[col], y=top.provinsi, orientation="h", text=teks, textposition="outside", marker_color=ui.EMAS))
+        fig.update_xaxes(visible=False, range=[top[col].min() * .9 if col == "harga" else min(0, top[col].min() * 1.3), top[col].max() * 1.18])
+        ui.chart(ui.style(fig, 380))
     tren = core.pivot(kom).tail(60)
-    kl = cp.set_index("provinsi").klaster_label
     st.dataframe(pd.DataFrame({
-        "Provinsi": w.provinsi, "Harga terbaru": w.harga.map(rp), "vs nasional": w.selisih_vs_nasional_pct.map(pct),
-        "Perubahan bulanan": w.perubahan_bulanan_pct.map(pct), "Volatilitas 20h": w.volatilitas_20h_pct.round(2),
-        "Klaster": w.provinsi.map(kl), "Status": w.status.map(IKON), "Data": w.status_data,
-        "Tren 60 hari": w.provinsi.map(lambda p: tren[p].tolist())}),
+        "Provinsi": t.provinsi, "Harga terbaru": t.harga.map(rp), "vs nasional": t.selisih_vs_nasional_pct.map(pct),
+        "Perubahan bulanan": t.perubahan_bulanan_pct.map(pct), "Volatilitas 20h": t.volatilitas_20h_pct.round(2),
+        "K-Means": t.provinsi.map(kp.klaster_kmeans), "AHC": t.provinsi.map(kp.klaster_hierarki),
+        "Status": t.status.map(IKON), "Data": t.status_data,
+        "Tren 60 hari": t.provinsi.map(lambda q: tren[q].tolist())}),
         hide_index=True, height=520, column_config={"Tren 60 hari": st.column_config.LineChartColumn(width="medium")})
 
 
@@ -346,12 +355,17 @@ def lonjakan():
             kom = c1.multiselect("Komoditas", core.KOMODITAS, default=core.KOMODITAS, key="l_kom")
             pil = c2.multiselect("Status", list(IKON), default=["Waspada", "Siaga"], key="l_status")
         a = a[a.komoditas.isin(kom)]
-        desc = {"Normal": "Tidak ada lonjakan dan tidak ada kenaikan yang diprakirakan.",
-                "Waspada": "Ada indikasi kenaikan atau lonjakan.", "Siaga": "Kenaikan memerlukan perhatian lebih."}
+        desc = {"Normal": "Tidak ada lonjakan harga dan tidak ada kenaikan yang diprakirakan.",
+                "Waspada": "Ada lonjakan: kenaikan harga 5 hari kerja terakhir melewati batas τ (Q3 + 1,5 × IQR).",
+                "Siaga": "Prakiraan model melewati batas τ selama ≥ 3 hari kerja berturut-turut dalam 10 hari ke depan. "
+                         "Jika lonjakan dan kenaikan prakiraan terjadi bersamaan, statusnya Siaga."}
         vc = a.status.value_counts()
         for col, (k, d) in zip(st.columns(3), desc.items()):
             col.markdown(f'<div class="card" style="border-top:4px solid {ui.STATUS_WARNA[k]}"><h3>{k}</h3>'
                          f'<div class="big">{vc.get(k, 0)}</div><span class="muted">{d}</span></div>', unsafe_allow_html=True)
+        tau = core.tbl("lonjakan_ambang").set_index("komoditas").batas_atas_tau_pct
+        st.caption("Batas τ (kenaikan 5 hari kerja, dari data latih 2023–2025): " + " · ".join(
+            f"{k} {v:.2f}%".replace(".", ",") for k, v in tau.items()))
         t = a[a.status.isin(pil)].sort_values(["tingkat", "kenaikan_prakiraan_maks_pct"], ascending=False)
         tren = {k: core.pivot(k).tail(30) for k in kom}
         st.dataframe(pd.DataFrame({
@@ -366,6 +380,10 @@ def lonjakan():
         ep = core.tbl("lonjakan_episode")
         kom2 = st.selectbox("Komoditas", core.KOMODITAS, key="l_kom2")
         e = ep[ep.komoditas == kom2]
+        k2 = core.kartu().loc[kom2]
+        ui.kpis([("Episode lonjakan historis", f"{int(k2.n_episode)}", f"batas lonjakan {k2.batas_atas_tau_pct:.1f}% / 5 hari", ""),
+                 ("Provinsi paling sering", k2.provinsi_paling_sering, "", ""), ("Bulan tersering", k2.bulan_tersering, "", ""),
+                 ("Menjelang hari besar", f"{k2.porsi_episode_menjelang_hari_besar_pct:.0f}%", "dari seluruh episode", "")], "sand")
         c1, c2 = st.columns(2)
         with c1.container(border=True):
             ui.section("Episode lonjakan", f"Jumlah episode per bulan · {kom2}")
@@ -380,6 +398,7 @@ def lonjakan():
             st.dataframe(pd.DataFrame({"Hari besar": h.hari_besar, "Peluang dalam jendela": h.peluang_dalam_pct.round(1).map(lambda v: f"{v}%"),
                                        "Di luar": h.peluang_luar_pct.round(1).map(lambda v: f"{v}%"), "Lift": h.lift.round(2),
                                        "Kesimpulan": h.kesimpulan}), hide_index=True)
+        ui.section("Riwayat episode", f"Daftar episode lonjakan terbaru · {kom2}")
         st.dataframe(e.sort_values("tanggal_puncak", ascending=False).head(100)[
             ["provinsi", "tanggal_awal", "tanggal_akhir", "n_hari_lonjakan", "puncak_ret_5_pct", "hari_besar_menjelang", "fase"]],
             hide_index=True, height=320)
