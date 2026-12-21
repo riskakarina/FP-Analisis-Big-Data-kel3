@@ -183,3 +183,35 @@ def uji_mundur(kom, prov, model, horizon, hari=45):
     r = b[(b.komoditas_id == kid(kom)) & (b.provinsi == prov) & (b.horizon == horizon)]
     s = r.set_index("tanggal_target")[f"prediksi_{model}"].sort_index()
     return s[s.index > s.index[-1] - pd.Timedelta(days=hari)]
+
+
+NAMA_KOM = {"beras": "Beras", "telur_ayam": "Telur Ayam", "bawang_merah": "Bawang Merah",
+            "bawang_putih": "Bawang Putih", "cabai_merah": "Cabai Merah"}
+
+
+def _label_klaster(level, z_vol):
+    """Aturan label sama dengan modelling_03_clustering.py (ambang level ±3 poin, z volatilitas ±0,5)."""
+    harga = "harga di atas nasional" if level > 103 else "harga di bawah nasional" if level < 97 else "harga sekitar nasional"
+    gejolak = "bergejolak" if z_vol > .5 else "stabil" if z_vol < -.5 else "volatilitas sedang"
+    return f"{harga}, {gejolak}"
+
+
+def profil_klaster(kolom):
+    """Profil tiap klaster untuk metode apa pun (kolom = klaster_kmeans / klaster_hierarki), dengan rumus yang
+    sama seperti tabel klaster_ringkasan (yang hanya memuat K-Means)."""
+    cp, _ = klaster()
+    X = cp.set_index("provinsi")[[c for c in cp.columns if c.startswith(("level_", "vol_"))]]
+    Z = (X - X.mean()) / X.std(ddof=0)
+    baris = []
+    for kl in sorted(cp[kolom].unique()):
+        ang = cp.provinsi[cp[kolom] == kl].tolist()
+        z = Z.loc[ang].mean()
+        level = X.loc[ang].filter(like="level_").mean(axis=1).mean()
+        zl = z.filter(like="level_")
+        zl.index = [NAMA_KOM[i.replace("level_", "")] for i in zl.index]
+        pembeda = [f"{n} {'lebih mahal' if v > 0 else 'lebih murah'}"
+                   for n, v in zl.reindex(zl.abs().sort_values(ascending=False).index).head(2).items() if abs(v) >= .5]
+        baris.append({"klaster": int(kl), "label": _label_klaster(level, z.filter(like="vol_").mean()),
+                      "n_provinsi": len(ang), "provinsi": ", ".join(sorted(ang)),
+                      "komoditas_pembeda": "; ".join(pembeda) if pembeda else "tidak ada yang menonjol"})
+    return pd.DataFrame(baris)

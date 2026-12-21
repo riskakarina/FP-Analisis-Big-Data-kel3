@@ -16,7 +16,7 @@ MODE_PETA = ["Tingkat harga", "Status peringatan", "Klaster K-Means", "Klaster A
 
 
 def _peta_mode(key, default):
-    return st.segmented_control("Tampilan peta", MODE_PETA[:2], default=default,
+    return st.segmented_control("Tampilan peta", MODE_PETA, default=default,
                                 key=key, label_visibility="collapsed") or default
 
 
@@ -83,15 +83,12 @@ def beranda():
     <span class="muted">dari {int(kt.n_provinsi)} provinsi berstatus Waspada atau Siaga
     (status nasional: <b>{kt.status_nasional}</b>).</span><div class="bar">{seg}</div>{leg}</div>""", unsafe_allow_html=True)
 
-    tinggi = 680  # kotak peta dan kotak kenaikan tertinggi sama tinggi
+    tinggi = 740  # kotak peta dan kotak kenaikan tertinggi sama tinggi
     c1, c2 = st.columns([2.3, 1])
     with c1.container(border=True, height=tinggi):
-        h1, h2 = st.columns([1.6, 1])
-        with h1:
-            ui.section("Peta kondisi harga", f"{kom} di {len(w)} provinsi")
-        with h2:
-            mode = _peta_mode("b_map", "Status peringatan")
-        _peta(kom, p, mode=mode, h=500)
+        ui.section("Sebaran kondisi", f"{kom} · per provinsi")
+        mode = _peta_mode("b_map", "Tingkat harga")
+        _peta(kom, p, mode=mode, h=500, zoom=3.15)
     naik = w[w[f"arah_{p}"] == "naik"].nlargest(8, f"perubahan_{p}_pct")
     items = "".join(f'<div class="row"><div><b>{x.provinsi}</b><br><span class="muted">{kom} · {rp(x.harga)}</span></div>'
                     f'<div style="text-align:right">{ui.badge(x.status)}<br><b>{pct(x[f"perubahan_{p}_pct"])}</b></div></div>'
@@ -312,8 +309,14 @@ def wilayah():
     st.caption(f"Klaster dibentuk dari harga dan volatilitas kelima komoditas, bukan {kom} saja. Penomoran klaster AHC "
                f"diselaraskan dengan K-Means. Silhouette rata-rata {cp.silhouette.mean():.2f}"
                f"{' (struktur klaster lemah; tafsirkan hati-hati)' if cp.silhouette.mean() < .25 else ''}.")
-    with st.expander("Profil dan anggota tiap klaster (K-Means)"):
-        st.dataframe(cr[["klaster", "label", "n_provinsi", "provinsi", "komoditas_pembeda"]], hide_index=True)
+    with st.expander("Profil dan anggota tiap klaster (K-Means dan AHC)"):
+        t_km, t_ahc = st.tabs(["K-Means", "AHC"])
+        kolom = ["klaster", "label", "n_provinsi", "provinsi", "komoditas_pembeda"]
+        with t_km:
+            st.table(cr[kolom].set_index("klaster"))
+        with t_ahc:
+            st.table(core.profil_klaster("klaster_hierarki")[kolom].set_index("klaster"))
+            st.caption("Profil AHC dihitung dengan aturan label yang sama seperti K-Means; nomor klaster diselaraskan.")
 
     # ---------------- peringkat & tabel provinsi
     urutan = {"Harga tertinggi": ("harga", False), "Harga terendah": ("harga", True),
