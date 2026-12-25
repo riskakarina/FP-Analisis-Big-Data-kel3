@@ -4,9 +4,10 @@ Pipeline batch untuk mengumpulkan, menyimpan, dan membersihkan data harga pangan
 Indonesia, lalu menggabungkannya dengan kalender hari libur dan peta provinsi.
 
 **Alur:** Extract (Python) → Raw data storage (PostgreSQL di Docker) → Transform (cleaning, deduplikasi,
-standardisasi, handling missing value, normalisasi, join) → *(tahap lanjutan oleh anggota tim lain, lihat bagian "Status & pembagian tugas")*
+standardisasi, handling missing value, normalisasi, join) → Feature engineering → Modelling → Load (serving layer) →
+Quality check → Dashboard Streamlit *(lihat bagian "Status & pembagian tugas")*
 
-*Terakhir diperbarui: 6 Desember 2026*
+*Terakhir diperbarui: 25 Desember 2026 (angka pada bagian ETL per 6 Desember 2026)*
 
 | | |
 |---|---|
@@ -18,18 +19,16 @@ standardisasi, handling missing value, normalisasi, join) → *(tahap lanjutan o
 
 ## Status & pembagian tugas
 
-> Anggota tim: silakan perbarui tabel ini dan tambahkan bagian baru di bawahnya sesuai pekerjaan kalian.
-
 | Tahap | Status | Penanggung jawab | Keluaran |
 |---|---|---|---|
 | Extract (PIHPS, kalender, peta) | Selesai | Inessa | `data/raw/` |
 | Raw data storage (PostgreSQL) | Selesai | Inessa | schema `raw` |
 | Transform | Selesai | Inessa | schema `clean`, `data/processed/` |
-| Feature engineering | Belum | Kiranna Indy | *(mis. schema `features`)* |
-| Pemodelan| Belum | Kiranna Indy | *prediksi, clustering, peringkat wilayah dan komoditas, peringatan dini* |
-| Load | Belum | Kiranna Indy | *(isi: tujuan penyimpanan akhir)* |
-| Quality check | Belum | Kiranna Indy | *(mis. `quality_report_fe.json`)* |
-| Dashboard Streamlit | Belum | Riska Karina | *(mis. folder `app/`)* |
+| Feature engineering | Selesai | Kiranna Indy | schema `features` (`etl/feature_engineering.py`) |
+| Pemodelan | Selesai | Kiranna Indy | schema `modelling` (`etl/modelling_01` s.d. `05`): prakiraan, peringkat, klaster, lonjakan, peringatan dini |
+| Load | Selesai | Kiranna Indy | schema `serving` + paket CSV `data/serving/` (`etl/load_serving.py`) |
+| Quality check | Selesai | Kiranna Indy | 63 pemeriksaan atas data serving (`etl/quality_check.py`, tabel `kualitas_data`) |
+| Dashboard Streamlit | Selesai | Riska Karina | folder `app/` |
 
 > Catatan penamaan: `etl/load_raw.py` memuat data mentah ke *raw storage* (bagian Inessa). "Load" pada tabel di atas
 > adalah tahap lanjutan sesudah feature engineering, jadi keduanya berbeda.
@@ -62,15 +61,28 @@ standardisasi, handling missing value, normalisasi, join) → *(tahap lanjutan o
 │   ├── extract_geo.py       # EXTRACT: GeoJSON provinsi
 │   ├── load_raw.py          # LOAD: semua data mentah -> PostgreSQL schema raw
 │   ├── transform.py         # TRANSFORM: raw.* -> clean.*
-│   ├── quality_gate.py      # pemeriksaan kualitas otomatis (tugas terakhir DAG)
-│   └── run_pipeline.py      # menjalankan semua tahap berurutan
+│   ├── quality_gate.py      # pemeriksaan kualitas hasil transform (clean)
+│   ├── feature_engineering.py        # FEATURES: clean.* -> features.*
+│   ├── modelling_common.py           # utilitas bersama modul pemodelan
+│   ├── modelling_01_forecasting.py   # prakiraan harga (6 model)
+│   ├── modelling_02_ranking.py       # peringkat wilayah dan komoditas
+│   ├── modelling_03_clustering.py    # klaster provinsi (K-Means dan AHC)
+│   ├── modelling_04_outlier_iqr.py   # deteksi lonjakan (IQR)
+│   ├── modelling_05_alert_status.py  # status peringatan Normal/Waspada/Siaga
+│   ├── run_modelling.py     # menjalankan modelling 01-05 berurutan
+│   ├── load_serving.py      # LOAD: schema serving + paket CSV data/serving/
+│   ├── quality_check.py     # 63 pemeriksaan kualitas data serving
+│   └── run_pipeline.py      # menjalankan tahap extract sampai transform berurutan
+├── app/                     # dashboard Streamlit (main.py, core.py, views.py, ui.py)
+├── .streamlit/config.toml   # tema dashboard
 ├── data/
 │   ├── raw/                 # hasil extract (CSV harga ikut di repo; cache/ tidak)
-│   └── processed/           # hasil transform dalam CSV
+│   ├── processed/           # hasil transform dalam CSV
+│   └── serving/             # paket CSV siap pakai untuk dashboard (hasil load_serving.py)
 └── requirements.txt
 ```
 
-## Cara menjalankan
+## Cara menjalankan (extract sampai transform)
 
 Prasyarat: **Docker Desktop** (dalam keadaan terbuka) dan Python 3.10+.
 
@@ -107,6 +119,7 @@ Perintah berguna:
 - Scraping ulang memakan ±15 menit. Jika timeout, pakai `--chunk month`. Hasil per chunk di-cache di `data/raw/harga/cache/`.
 - Untuk memperbarui data hingga tanggal terbaru, hapus cache file tahun berjalan (`*_20260101.csv`) lalu jalankan ulang `extract_harga.py`.
 - `data/processed/mart_harga_pangan.csv` (±50 MB) **tidak ikut di repo**. Buat dengan `python etl/transform.py`.
+- Untuk menjalankan modelling, serving, dan dashboard, lihat bagian **Menjalankan Dashboard Streamlit (Lokal)** di paling bawah.
 
 ### Membaca data dari Python
 ```python
@@ -123,12 +136,13 @@ Tanpa Docker, bisa membaca CSV di `data/processed/` (lihat catatan nomor 5 di ba
 
 Pipeline tetap **batch**, tetapi dijalankan otomatis oleh Apache Airflow (DAG `pangan_batch_pipeline`):
 pada **hari kerja pukul 15:00 WIB** (PIHPS memperbarui data sekali sehari sekitar 13:00 WIB) data PIHPS tahun berjalan ditarik ulang, raw storage di-refresh, transform dijalankan,
-lalu `quality_gate` memeriksa hasilnya. Tiap run bersifat *full refresh* (idempotent), jadi aman diulang.
+`quality_gate` memeriksa hasil transform, lalu feature engineering, modelling, load serving, dan `quality_check` dijalankan berurutan. Tiap run bersifat *full refresh* (idempotent), jadi aman diulang.
 
 ```
 hapus_cache_tahun_berjalan -> extract_harga ─┐
                               extract_kalender ─┼-> load_raw -> transform -> quality_gate
-                              extract_geo ──────┘
+                              extract_geo ──────┘                              │
+          quality_check <- load_serving <- modelling <- feature_engineering <──┘
 ```
 
 ```bash
@@ -139,6 +153,7 @@ docker compose --profile airflow up -d --build airflow     # build pertama ±5-1
 - Di UI, pilih DAG `pangan_batch_pipeline`, lalu tombol **Trigger** untuk menjalankan sekarang (tanpa menunggu jam 15:00).
 - Jadwal hanya berjalan selama Docker Desktop menyala dan laptop tidak tidur.
 - Log tiap tugas bisa dibaca di UI. Hasil pemeriksaan kualitas terakhir: `data/processed/quality_gate_last_run.json`.
+- `quality_check` membuat run **gagal** jika ada pemeriksaan kritis atas data serving yang tidak lolos (`retries=0`).
 - `quality_gate` membuat run **gagal** jika ada duplikat, harga kosong/≤0, kolom kunci kosong, atau jumlah komoditas tidak sesuai.
 - Hentikan: `docker compose --profile airflow down`.
 - Mode UI tanpa login (`SIMPLE_AUTH_MANAGER_ALL_ADMINS`) hanya untuk penggunaan lokal; hapus baris itu di `docker-compose.yml` jika dibuka ke jaringan.
@@ -239,30 +254,43 @@ yang nyata, bukan salah input. Tidak dihapus; hati-hati pada analisis yang sensi
    tidak terjadi kebocoran data dari masa depan. Bagi data latih/uji berdasarkan **waktu**, bukan acak.
 7. **Komoditas berupa kategori agregat** (mis. Beras = gabungan semua kualitas beras), bukan per jenis.
 8. Provinsi dengan banyak data imputasi (daftar di atas) sebaiknya dibaca lebih hati-hati.
-9. Streamlit Community Cloud tidak bisa menjangkau PostgreSQL lokal; untuk deploy online, baca dari CSV di `data/processed/`.
+9. Streamlit Community Cloud tidak bisa menjangkau PostgreSQL lokal; untuk deploy online, dashboard membaca paket CSV di `data/serving/`.
+   Data baru muncul di dashboard online setelah folder `data/serving/` di-commit dan di-push.
 
 ## Tahap lanjutan (diisi oleh anggota tim)
 
-> Tambahkan penjelasan pekerjaan kalian di bawah ini: apa yang dikerjakan, file/tabel keluaran, dan cara menjalankannya.
-> Jika bagiannya panjang, taruh di file terpisah (mis. `docs/feature_engineering.md`) lalu tautkan dari sini.
-
 ### Feature engineering (Kiranna Indy)
-*(belum diisi)*
+Membangun schema `features` dari `clean.*` (`python etl/feature_engineering.py`). Fitur: perubahan harga 1, 5, 10, dan 20 hari kerja;
+rata-rata bergerak dan volatilitas 20 hari; indeks harga relatif terhadap nasional; dan jarak ke hari besar. Data ditandai bila
+harganya beku (sama ≥ 20 hari kerja), diimputasi, atau dicurigai salah catat (naik > 40% lalu kembali dalam 3 hari).
 
-Ide awal: lag harga (1/7/14/30 hari), rolling mean/std, selisih harga provinsi terhadap nasional,
-perubahan mingguan/bulanan, fitur musiman, dan jarak ke hari besar (`hari_ke_libur_berikutnya`).
+### Pemodelan (Kiranna Indy)
+Lima modul menulis schema `modelling` (`python etl/run_modelling.py` untuk semuanya, atau satu per satu):
+
+| Modul | Isi |
+|---|---|
+| `modelling_01_forecasting` | prakiraan harga dengan 6 model (Naive, Seasonal Naive, SES, Damped Trend, Dynamic Regression, Ensemble), rentang 80%, dan uji mundur |
+| `modelling_02_ranking` | peringkat wilayah dan komoditas (termahal, termurah, naik, turun) |
+| `modelling_03_clustering` | klaster provinsi dengan K-Means dan Agglomerative Hierarchical Clustering (dendrogram) |
+| `modelling_04_outlier_iqr` | deteksi lonjakan harga (batas Q3 + 1,5 × IQR) dan efek hari besar |
+| `modelling_05_alert_status` | status peringatan: **Waspada** bila ada lonjakan, **Siaga** bila prakiraan melewati batas selama ≥ 3 hari kerja berturut-turut, selain itu **Normal** |
+
+Urutan 03 → 04 → 05 harus dijaga, karena modul 05 membaca hasil modul sebelumnya.
 
 ### Load (Kiranna Indy)
-*(belum diisi)*
+`python etl/load_serving.py` menulis tabel siap pakai ke schema `serving` (23 tabel) dan mengekspornya sebagai paket CSV di `data/serving/`
+(±38 MB). Tabel dibangun di schema sementara lalu ditukar dalam satu transaksi, jadi aplikasi tidak pernah membaca data setengah jadi.
 
 ### Quality check (Kiranna Indy)
-*(belum diisi)*
+`python etl/quality_check.py` menjalankan 63 pemeriksaan di tujuh dimensi (kelengkapan, validitas, kesegaran, konsistensi,
+rekonsiliasi hulu, kewajaran, kontrak aplikasi). Status tiap pemeriksaan: OK, INFO, PERINGATAN, atau GAGAL. Pemeriksaan kritis yang
+gagal membuat run Airflow gagal. Hasilnya tersimpan di tabel `serving.kualitas_data` dan tampil di halaman Dapur Data.
 
 ### Dashboard Streamlit (Riska Karina)
-*(belum diisi)*
-
-Ide awal: ringkasan harga terbaru, tren per komoditas/provinsi, peta harga per provinsi (kunci `geo_id`),
-efek hari besar, dan hasil prediksi.
+Dashboard PanganNusa (folder `app/`) membaca paket `data/serving/` atau, dengan `PANGAN_SOURCE=db`, schema `serving` di PostgreSQL.
+Enam halaman: **Beranda** (ringkasan nasional dan peringatan aktif), **Jelajah Komoditas** (tren dan peringkat), **Prediksi Harga**
+(6 model dan uji mundur), **Peta & Wilayah** (peta harga, klaster K-Means dan AHC, dendrogram), **Pantau Lonjakan** (status peringatan,
+episode, efek hari besar), dan **Dapur Data** (status pipeline dan kualitas data). Cara menjalankan: lihat bagian paling bawah.
 
 ## Kontributor
 
@@ -274,3 +302,101 @@ efek hari besar, dan hasil prediksi.
 
 Data harga: Bank Indonesia (PIHPS Nasional). Kalender: IndonesiaKalender.com.
 Peta: denyherianto, CC BY 4.0. Kode pada repo ini untuk keperluan tugas Big Data.
+
+## Menjalankan Dashboard Streamlit (Lokal)
+
+Prasyarat: Python 3.10+ (cek dengan `python3 --version`), Docker Desktop dalam keadaan terbuka, dan file `.env`
+(salin dari `.env.example`). Nyalakan database lebih dulu dengan `docker compose up -d db`.
+
+### 1. Clone repository dan buka folder project
+
+Buka Terminal VS Code, lalu masuk ke folder project:
+
+```bash
+cd FP-Analisis-Big-Data-kel3
+```
+
+### 2. Buat virtual environment
+
+Bagian ini cukup dilakukan satu kali:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install library
+
+Cukup dilakukan saat pertama kali menyiapkan environment atau ketika ada perubahan `requirements.txt`.
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Jalankan proses modelling dan pipeline
+
+Jika data hasil proses sebelumnya sudah tersedia (schema `raw`, `clean`, `features`, serta hasil `modelling_01` dan `modelling_02`), jalankan:
+
+```bash
+python etl/modelling_03_clustering.py && python etl/modelling_04_outlier_iqr.py && python etl/modelling_05_alert_status.py
+```
+
+Kemudian jalankan:
+
+```bash
+python etl/load_serving.py
+python etl/quality_check.py
+```
+
+Kalau schema di atas belum ada (database baru atau kosong), jalankan pipeline dari awal sesuai bagian
+**Cara menjalankan** (extract sampai transform), lalu `python etl/feature_engineering.py` dan `python etl/run_modelling.py`.
+
+### 5. Jalankan Streamlit
+
+```bash
+python -m streamlit run app/main.py
+```
+
+Dashboard siap dibuka. Streamlit akan memberikan alamat lokal, biasanya:
+
+```
+http://localhost:8501
+```
+
+Secara default dashboard membaca paket CSV di `data/serving/` (hasil `load_serving.py`). Untuk membaca langsung dari
+PostgreSQL (schema `serving`), jalankan dengan satu baris, tanpa tanda titik koma:
+
+```bash
+PANGAN_SOURCE=db python -m streamlit run app/main.py
+```
+
+Jika mode database dipilih tetapi tabel `serving` belum terisi, dashboard menampilkan banner kuning dan sementara memakai CSV.
+
+### Ringkasan perintah untuk dijalankan
+
+Kalau environment dan library sudah disiapkan, urutan perintahnya:
+
+```bash
+cd FP-Analisis-Big-Data-kel3
+
+source .venv/bin/activate
+
+python etl/modelling_03_clustering.py && python etl/modelling_04_outlier_iqr.py && python etl/modelling_05_alert_status.py
+
+python etl/load_serving.py
+
+python etl/quality_check.py
+
+python -m streamlit run app/main.py
+```
+
+### Jika ada masalah
+
+| Gejala | Penyebab dan solusi |
+|---|---|
+| `No module named 'psycopg2'` (atau paket lain) | Library belum terpasang di environment yang aktif. Aktifkan `.venv`, lalu `pip install -r requirements.txt`. |
+| `address already in use` saat `docker compose up -d db` | Port 5432 dipakai PostgreSQL lain. Ubah `POSTGRES_PORT=55432` **di file `.env`** (bukan diketik di terminal), lalu `docker compose up -d db`. |
+| `password authentication failed` | Python terhubung ke PostgreSQL lain (port bentrok) atau password di `.env` berbeda dari saat database dibuat. Cek `POSTGRES_PORT` dan `POSTGRES_PASSWORD`. |
+| `relation "serving..." does not exist` atau `tidak bisa dibaca` | Database belum berisi tahap sebelumnya. Jalankan pipeline sesuai urutan sampai `load_serving.py`. |
+| `pyarrow requires NumPy 2.0 or newer` | Bentrok versi paket di Anaconda. Pakai virtual environment bersih (langkah 2) atau `python -m pip install "pyarrow<19"`. |
+| Dashboard masih menampilkan tanggal lama | Pipeline belum dijalankan penuh sampai `load_serving.py`. BI memperbarui data ±13:00 WIB pada hari kerja; hapus cache `data/raw/harga/cache/*_20260101.csv` sebelum scraping ulang. Setelah selesai, refresh browser. |
