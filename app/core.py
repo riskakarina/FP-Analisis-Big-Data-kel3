@@ -157,7 +157,20 @@ def peringatan():
 
 
 def kualitas():
+    """Hasil quality check. Mode database: tabel quality.quality_check_hasil (ditulis etl/quality_check.py).
+    Mode CSV: data/serving/kualitas_data.csv (salinan yang dibuat quality_check.py)."""
+    if os.environ.get("PANGAN_SOURCE", "csv").lower() == "db":
+        return _kualitas_db(versi())
     return tbl("kualitas_data")
+
+
+@st.cache_data(show_spinner=False, ttl=3600)
+def _kualitas_db(v):
+    d = pd.read_sql('SELECT * FROM quality."quality_check_hasil"', _engine())
+    for c in ("waktu_run", "tanggal_data_terakhir"):
+        if c in d.columns:
+            d[c] = pd.to_datetime(d[c], errors="coerce")
+    return d
 
 
 def klaster_eval():
