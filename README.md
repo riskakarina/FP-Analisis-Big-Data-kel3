@@ -16,18 +16,18 @@ Load (serving layer) → Quality check → Dashboard Streamlit
 
 ## Status & pembagian tugas
 
-| Tahap | Status | Penanggung jawab | Keluaran |
-|---|---|---|---|
-| Extract (PIHPS, kalender, peta) | Selesai | Inessa | `data/raw/` |
-| Raw data storage (PostgreSQL) | Selesai | Inessa | schema `raw` |
-| Transform | Selesai | Inessa | schema `clean`, `data/processed/` |
-| Feature engineering | Selesai | Kiranna Indy | schema `features` (`etl/feature_engineering.py`) |
-| Pemodelan | Selesai | Kiranna Indy | schema `modelling` (`etl/modelling_01` s.d. `05`): prakiraan, peringkat, klaster, lonjakan, peringatan dini |
-| Load | Selesai | Kiranna Indy | schema `serving` + paket CSV `data/serving/` (`etl/load_serving.py`) |
-| Quality check | Selesai | Kiranna Indy | pemeriksaan kualitas data serving (`etl/quality_check.py`, tabel `kualitas_data`) |
-| Dashboard Streamlit | Selesai | Riska Karina | folder `app/` |
+| Tahap | Penanggung jawab | Keluaran |
+|---|---|---|
+| Extract (PIHPS, kalender, peta) | Inessa Regina | `data/raw/` |
+| Raw data storage (PostgreSQL) | Inessa Regina | schema `raw` |
+| Transform | Inessa Regina | schema `clean`, `data/processed/` |
+| Feature engineering | Kiranna Indy | schema `features` (`etl/feature_engineering.py`) |
+| Pemodelan | Kiranna Indy | schema `modelling` (`etl/modelling_01` s.d. `05`): prakiraan, peringkat, klaster, lonjakan, peringatan dini |
+| Load | Kiranna Indy | schema `serving` + paket CSV `data/serving/` (`etl/load_serving.py`) |
+| Quality check | Kiranna Indy | pemeriksaan kualitas data serving (`etl/quality_check.py`, tabel `kualitas_data`) |
+| Dashboard Streamlit | Riska Karina | folder `app/` |
 
-> Catatan penamaan: `etl/load_raw.py` memuat data mentah ke *raw storage* (bagian Inessa). "Load" pada tabel di atas
+> Catatan penamaan: `etl/load_raw.py` memuat data mentah ke *raw storage*. "Load" pada tabel di atas
 > adalah tahap lanjutan sesudah pemodelan, jadi keduanya berbeda.
 
 ## Sumber data
@@ -425,13 +425,13 @@ yang nyata, bukan salah input. Tidak dihapus; hati-hati pada analisis yang sensi
 
 ## Tahap lanjutan
 
-### Feature engineering (Kiranna Indy)
+### Feature engineering 
 Membangun schema `features` dari `clean.*` (`python etl/feature_engineering.py`). Deret dibatasi hari kerja. Fitur:
 perubahan harga 1, 5, 10, dan 20 hari kerja; rata-rata bergerak dan volatilitas 20 hari; indeks harga relatif terhadap
 nasional; dan jarak ke hari besar. Data ditandai bila harganya beku (sama ≥ 20 hari kerja), diimputasi, atau dicurigai
 salah catat (naik > 40% lalu kembali dalam 3 hari). Data latih = sampai 31 Desember 2025.
 
-### Pemodelan (Kiranna Indy)
+### Pemodelan 
 Lima modul menulis schema `modelling` (`python etl/run_modelling.py` untuk semuanya, atau satu per satu):
 
 | Modul | Isi |
@@ -445,16 +445,16 @@ Lima modul menulis schema `modelling` (`python etl/run_modelling.py` untuk semua
 Modul 05 membaca hasil modul 01 dan 04 dari data yang sama, jadi jalankan kelima modul bersama lewat `run_modelling.py`
 setiap kali data diperbarui.
 
-### Load (Kiranna Indy)
+### Load
 `python etl/load_serving.py` menulis tabel siap pakai ke schema `serving` dan mengekspornya sebagai paket CSV di
 `data/serving/`. Tabel dibangun di schema sementara lalu ditukar dalam satu transaksi, jadi aplikasi tidak pernah membaca
 data setengah jadi.
 
-### Quality check (Kiranna Indy)
+### Quality check
 `python etl/quality_check.py` memeriksa data serving di tujuh dimensi (lihat bagian "Kualitas data"). Pemeriksaan kritis
 yang gagal membuat run Airflow gagal. Hasilnya tersimpan di tabel `serving.kualitas_data` dan tampil di halaman Dapur Data.
 
-### Dashboard Streamlit (Riska Karina)
+### Dashboard Streamlit
 Dashboard PanganNusa (folder `app/`) membaca schema `serving` di PostgreSQL (`PANGAN_SOURCE=db`) atau paket `data/serving/`.
 Enam halaman: **Beranda** (ringkasan nasional dan peringatan aktif), **Jelajah Komoditas** (tren dan perbandingan komoditas),
 **Prediksi Harga** (6 model dan uji mundur), **Peta & Wilayah** (peta harga, peringkat provinsi, klaster K-Means dan AHC,
@@ -479,12 +479,6 @@ kualitas data). Cara menjalankan: lihat langkah 8.
 | `read-only file system` saat build image Docker | Masalah penyimpanan Docker Desktop (biasanya disk penuh). Kosongkan disk, Quit Docker Desktop, jalankan `wsl --shutdown` (Windows), buka lagi Docker. Sementara itu, jalankan ETL dengan Python lokal (langkah 3–7). |
 | Peta hampir seluruhnya abu-abu ("tidak update") | Tanggal data terakhir jatuh di hari libur atau cuti bersama (lihat catatan nomor 9). |
 | `quality_check.py` berhenti dengan GAGAL | Lihat detailnya di halaman Dapur Data atau tabel `serving.kualitas_data`. Jangan commit `data/serving/` sebelum penyebabnya diperbaiki. |
-
-## Kontributor
-
-- **Inessa**: Extract, Raw data storage, Transform
-- **Kiranna Indy**: Feature engineering, Pemodelan, Load, Quality check
-- **Riska Karina**: Dashboard Streamlit
 
 ## Lisensi & atribusi
 
