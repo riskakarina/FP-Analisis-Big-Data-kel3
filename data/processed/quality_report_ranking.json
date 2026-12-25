@@ -1,5 +1,5 @@
 {
-  "tanggal_acuan": "2026-12-11",
+  "tanggal_acuan": "2026-12-24",
   "jumlah_komoditas": 5,
   "jumlah_provinsi": 34,
   "pemeriksaan_kritis": {
@@ -20,10 +20,10 @@
     "peringkat turun: yang terendah bernilai paling negatif (bukan paling positif)": true
   },
   "peringatan": {
-    "seri wilayah dengan harga diimputasi pada tanggal acuan": 45,
-    "seri wilayah dengan harga beku (>= 20 hari kerja sama)": 15,
+    "seri wilayah dengan harga diimputasi pada tanggal acuan": 150,
+    "seri wilayah dengan harga beku (>= 20 hari kerja sama)": 4,
     "komoditas nasional dengan harga diimputasi/beku": 0,
-    "kombinasi komoditas x periode dengan < 5 provinsi naik (top 5 naik tidak penuh)": 1,
-    "kombinasi komoditas x periode dengan < 5 provinsi turun (top 5 turun tidak penuh)": 1
+    "kombinasi komoditas x periode dengan < 5 provinsi naik (top 5 naik tidak penuh)": 5,
+    "kombinasi komoditas x periode dengan < 5 provinsi turun (top 5 turun tidak penuh)": 10
   }
 }

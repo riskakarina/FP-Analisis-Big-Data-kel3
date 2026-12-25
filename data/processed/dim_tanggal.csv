@@ -1439,3 +1439,16 @@ tanggal,tahun,bulan,hari_dalam_bulan,minggu_ke,nama_hari,is_weekend,is_libur_nas
 2026-12-09,2026,12,9,50,Rabu,False,False,False,,False,False,16.0,106.0
 2026-12-10,2026,12,10,50,Kamis,False,False,False,,False,False,15.0,107.0
 2026-12-11,2026,12,11,50,Jumat,False,False,False,,False,False,14.0,108.0
+2026-12-12,2026,12,12,50,Sabtu,True,False,False,,False,True,13.0,109.0
+2026-12-13,2026,12,13,50,Minggu,True,False,False,,False,True,12.0,110.0
+2026-12-14,2026,12,14,51,Senin,False,False,False,,False,False,11.0,111.0
+2026-12-15,2026,12,15,51,Selasa,False,False,False,,False,False,10.0,112.0
+2026-12-16,2026,12,16,51,Rabu,False,False,False,,False,False,9.0,113.0
+2026-12-17,2026,12,17,51,Kamis,False,False,False,,False,False,8.0,114.0
+2026-12-18,2026,12,18,51,Jumat,False,False,False,,False,False,7.0,115.0
+2026-12-19,2026,12,19,51,Sabtu,True,False,False,,False,True,6.0,116.0
+2026-12-20,2026,12,20,51,Minggu,True,False,False,,False,True,5.0,117.0
+2026-12-21,2026,12,21,52,Senin,False,False,False,,False,False,4.0,118.0
+2026-12-22,2026,12,22,52,Selasa,False,False,False,,False,False,3.0,119.0
+2026-12-23,2026,12,23,52,Rabu,False,False,False,,False,False,2.0,120.0
+2026-12-24,2026,12,24,52,Kamis,False,False,True,Cuti Bersama Hari Raya Natal,True,True,1.0,121.0

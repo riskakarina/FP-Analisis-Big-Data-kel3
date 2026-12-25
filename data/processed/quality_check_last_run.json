@@ -1,32 +1,32 @@
 {
-  "waktu_run": "2026-12-12T12:07:03",
+  "waktu_run": "2026-12-24T11:58:32",
   "sumber_pembacaan": "postgresql",
-  "lolos": true,
+  "lolos": false,
   "hitung": {
-    "ok": 56,
-    "gagal_kritis": 0,
-    "peringatan": 3,
+    "ok": 59,
+    "gagal_kritis": 1,
+    "peringatan": 4,
     "info": 4
   },
-  "tanggal_data_terakhir": "2026-12-11",
+  "tanggal_data_terakhir": "2026-12-24",
   "metrik": {
-    "tanggal_data_terakhir": "2026-12-11",
-    "baris_harga_harian": 180250,
+    "tanggal_data_terakhir": "2026-12-24",
+    "baris_harga_harian": 181825,
     "jumlah_seri": 175,
-    "porsi_tidak_update_pct": 31.43,
+    "porsi_tidak_update_pct": 85.71,
     "harga_nasional": {
-      "cat_5": 39450.0,
-      "cat_6": 38050.0,
-      "cat_4": 29150.0,
-      "cat_1": 16300.0,
-      "cat_7": 73500.0
+      "cat_6": 39900.0,
+      "cat_4": 31700.0,
+      "cat_5": 43000.0,
+      "cat_7": 86650.0,
+      "cat_1": 16450.0
     },
     "status": {
-      "Normal": 146,
-      "Waspada": 27,
-      "Siaga": 2
+      "Normal": 120,
+      "Waspada": 55,
+      "Siaga": 0
     },
-    "silhouette_klaster": 0.232
+    "silhouette_klaster": 0.246
   },
   "pemeriksaan": [
     {
@@ -82,8 +82,8 @@
       "dimensi": "KLP",
       "pemeriksaan": "tidak ada kolom yang seluruhnya kosong",
       "tingkat": "peringatan",
-      "status": "OK",
-      "detail": ""
+      "status": "PERINGATAN",
+      "detail": "status_peringatan.hari_ke_kenaikan_pertama, status_peringatan.tanggal_kenaikan_pertama"
     },
     {
       "kode": "KLP-08",
@@ -91,7 +91,7 @@
       "pemeriksaan": "semua seri (komoditas x provinsi + Nasional) punya harga pada tanggal terakhir",
       "tingkat": "kritis",
       "status": "OK",
-      "detail": "hilang pada 2026-12-11: "
+      "detail": "hilang pada 2026-12-24: "
     },
     {
       "kode": "KLP-09",
@@ -171,7 +171,7 @@
       "pemeriksaan": "tanggal data terakhir tidak di masa depan",
       "tingkat": "kritis",
       "status": "OK",
-      "detail": "tanggal data terakhir 2026-12-11 > hari ini 2026-12-12"
+      "detail": "tanggal data terakhir 2026-12-24 > hari ini 2026-12-24"
     },
     {
       "kode": "SGR-01",
@@ -179,7 +179,7 @@
       "pemeriksaan": "semua tabel memakai tanggal data terakhir yang sama",
       "tingkat": "kritis",
       "status": "OK",
-      "detail": "tanggal data terakhir 2026-12-11; berbeda: {}"
+      "detail": "tanggal data terakhir 2026-12-24; berbeda: {}"
     },
     {
       "kode": "SGR-02",
@@ -195,7 +195,7 @@
       "pemeriksaan": "data tidak usang (selisih hari kerja efektif <= 7)",
       "tingkat": "kritis",
       "status": "OK",
-      "detail": "data terakhir 2026-12-11, hari ini 2026-12-12: 0 hari kerja tanpa data (scraping gagal / BI belum update?)"
+      "detail": "data terakhir 2026-12-24, hari ini 2026-12-24: 0 hari kerja tanpa data (scraping gagal / BI belum update?)"
     },
     {
       "kode": "SGR-04",
@@ -203,7 +203,7 @@
       "pemeriksaan": "data cukup baru (selisih hari kerja efektif <= 1)",
       "tingkat": "peringatan",
       "status": "OK",
-      "detail": "data terakhir 2026-12-11: 0 hari kerja tertinggal dari 2026-12-12"
+      "detail": "data terakhir 2026-12-24: 0 hari kerja tertinggal dari 2026-12-24"
     },
     {
       "kode": "SGR-05",
@@ -211,7 +211,7 @@
       "pemeriksaan": "paket serving dimuat sesudah tanggal data terakhir",
       "tingkat": "kritis",
       "status": "OK",
-      "detail": "dimuat 2026-12-12 12:06:54, data terakhir 2026-12-11"
+      "detail": "dimuat 2026-12-24 11:58:21, data terakhir 2026-12-24"
     },
     {
       "kode": "SGR-06",
@@ -227,7 +227,7 @@
       "pemeriksaan": "kalender mencakup seluruh horizon prakiraan",
       "tingkat": "peringatan",
       "status": "OK",
-      "detail": "kalender sampai 2027-01-01, prakiraan sampai 2026-12-25"
+      "detail": "kalender sampai 2027-01-14, prakiraan sampai 2027-01-07"
     },
     {
       "kode": "KON-01",
@@ -379,7 +379,7 @@
       "pemeriksaan": "tanggal data terakhir serving = tanggal terakhir hari kerja di clean",
       "tingkat": "kritis",
       "status": "OK",
-      "detail": "clean sampai 2026-12-11, serving sampai 2026-12-11; muat ulang serving"
+      "detail": "clean sampai 2026-12-24, serving sampai 2026-12-24; muat ulang serving"
     },
     {
       "kode": "REK-04",
@@ -411,15 +411,15 @@
       "pemeriksaan": "porsi seri berharga diimputasi/beku pada tanggal terakhir <= 25%",
       "tingkat": "peringatan",
       "status": "PERINGATAN",
-      "detail": "31.4% seri tidak update"
+      "detail": "85.7% seri tidak update"
     },
     {
       "kode": "KWJ-03",
       "dimensi": "KWJ",
       "pemeriksaan": "porsi seri berharga diimputasi/beku tidak melebihi 50% (sumber data rusak?)",
       "tingkat": "kritis",
-      "status": "OK",
-      "detail": "31.4% seri tidak update"
+      "status": "GAGAL",
+      "detail": "85.7% seri tidak update"
     },
     {
       "kode": "KWJ-04",
@@ -427,7 +427,7 @@
       "pemeriksaan": "porsi seri berstatus Waspada/Siaga <= 50%",
       "tingkat": "peringatan",
       "status": "OK",
-      "detail": "16.6% seri Waspada/Siaga; periksa batas lonjakan dan data"
+      "detail": "31.4% seri Waspada/Siaga; periksa batas lonjakan dan data"
     },
     {
       "kode": "KWJ-05",
@@ -451,7 +451,7 @@
       "pemeriksaan": "klaster: silhouette rata-rata >= 0.25",
       "tingkat": "peringatan",
       "status": "PERINGATAN",
-      "detail": "silhouette 0.232 (struktur klaster lemah; hati-hati menafsirkan peta klaster)"
+      "detail": "silhouette 0.246 (struktur klaster lemah; hati-hati menafsirkan peta klaster)"
     },
     {
       "kode": "KWJ-08",
@@ -459,7 +459,47 @@
       "pemeriksaan": "perbandingan dengan run sebelumnya",
       "tingkat": "info",
       "status": "INFO",
-      "detail": "belum ada run sebelumnya (run pertama); riwayat mulai dicatat"
+      "detail": "run sebelumnya 2026-12-24T11:56:05, data terakhir 2026-12-24"
+    },
+    {
+      "kode": "KWJ-09",
+      "dimensi": "KWJ",
+      "pemeriksaan": "tanggal data terakhir tidak mundur dibanding run sebelumnya",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "2026-12-24 < 2026-12-24"
+    },
+    {
+      "kode": "KWJ-10",
+      "dimensi": "KWJ",
+      "pemeriksaan": "jumlah baris harga_harian tidak turun > 5% dibanding run sebelumnya",
+      "tingkat": "kritis",
+      "status": "OK",
+      "detail": "turun 0.0% (181825 -> 181825)"
+    },
+    {
+      "kode": "KWJ-11",
+      "dimensi": "KWJ",
+      "pemeriksaan": "jumlah baris harga_harian tidak turun dibanding run sebelumnya",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": "turun 0.0% (181825 -> 181825)"
+    },
+    {
+      "kode": "KWJ-12",
+      "dimensi": "KWJ",
+      "pemeriksaan": "jumlah seri sama dengan run sebelumnya",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": "175 -> 175"
+    },
+    {
+      "kode": "KWJ-13",
+      "dimensi": "KWJ",
+      "pemeriksaan": "harga nasional tidak bergeser > 25% dibanding run sebelumnya",
+      "tingkat": "peringatan",
+      "status": "OK",
+      "detail": "{}"
     },
     {
       "kode": "APP-01",
@@ -475,7 +515,7 @@
       "pemeriksaan": "peta: ringkasan kelas, abu-abu (tidak update), putih (tidak ada data)",
       "tingkat": "info",
       "status": "INFO",
-      "detail": "cat_5: 5 kelas, 10 abu-abu, 4 putih; cat_6: 5 kelas, 13 abu-abu, 4 putih; cat_4: 5 kelas, 10 abu-abu, 4 putih; cat_1: 5 kelas, 13 abu-abu, 4 putih; cat_7: 5 kelas, 9 abu-abu, 4 putih"
+      "detail": "cat_6: 5 kelas, 30 abu-abu, 4 putih; cat_4: 5 kelas, 30 abu-abu, 4 putih; cat_5: 5 kelas, 30 abu-abu, 4 putih; cat_7: 5 kelas, 30 abu-abu, 4 putih; cat_1: 5 kelas, 30 abu-abu, 4 putih"
     },
     {
       "kode": "APP-03",
@@ -499,7 +539,7 @@
       "pemeriksaan": "top 5 naik/turun yang kurang dari 5 baris (aplikasi perlu menampilkan apa adanya)",
       "tingkat": "info",
       "status": "INFO",
-      "detail": "2 dari 15 kombinasi komoditas x periode: cat_5/bulanan: 5 naik, 4 turun, cat_6/harian: 4 naik, 5 turun"
+      "detail": "10 dari 15 kombinasi komoditas x periode: cat_6/harian: 1 naik, 1 turun, cat_4/harian: 2 naik, 0 turun, cat_4/bulanan: 5 naik, 4 turun, cat_5/harian: 2 naik, 0 turun ... (+6 lagi)"
     },
     {
       "kode": "APP-06",
@@ -531,7 +571,7 @@
       "pemeriksaan": "peringatan dini per komoditas (provinsi)",
       "tingkat": "info",
       "status": "INFO",
-      "detail": "cat_5: Normal 33, Waspada 1; cat_6: Normal 29, Waspada 5; cat_4: Normal 20, Waspada 14; cat_1: Normal 25, Waspada 7, Siaga 2; cat_7: Normal 34"
+      "detail": "cat_6: Normal 31, Waspada 3; cat_4: Waspada 21, Normal 13; cat_5: Normal 30, Waspada 4; cat_7: Normal 24, Waspada 10; cat_1: Normal 19, Waspada 15"
     }
   ],
   "riwayat": [
@@ -543,6 +583,24 @@
       "peringatan": 3,
       "info": 4,
       "tanggal_data_terakhir": "2026-12-11"
+    },
+    {
+      "waktu_run": "2026-12-24T11:56:05",
+      "lolos": false,
+      "ok": 59,
+      "gagal_kritis": 1,
+      "peringatan": 4,
+      "info": 4,
+      "tanggal_data_terakhir": "2026-12-24"
+    },
+    {
+      "waktu_run": "2026-12-24T11:58:32",
+      "lolos": false,
+      "ok": 59,
+      "gagal_kritis": 1,
+      "peringatan": 4,
+      "info": 4,
+      "tanggal_data_terakhir": "2026-12-24"
     }
   ]
 }

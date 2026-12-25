@@ -1,10 +1,10 @@
 {
-  "dimuat_pada": "2026-12-12T12:06:55",
+  "dimuat_pada": "2026-12-24T11:58:22",
   "sumber_pembacaan": "postgresql",
   "schema_database": "serving",
-  "tanggal_data_terakhir": "2026-12-11",
-  "tanggal_asal_prakiraan": "2026-12-11",
-  "ukuran_paket_mb": 38.35,
+  "tanggal_data_terakhir": "2026-12-24",
+  "tanggal_asal_prakiraan": "2026-12-24",
+  "ukuran_paket_mb": 39.0,
   "tabel": {
     "info_pembaruan": {
       "baris": 1,
@@ -57,7 +57,7 @@
       "sumber": "raw.raw_geo_provinsi"
     },
     "kalender": {
-      "baris": 1461,
+      "baris": 1474,
       "kolom": 22,
       "ukuran_csv_mb": 0.18,
       "kunci": [
@@ -67,9 +67,9 @@
       "sumber": "features.fitur_kalender"
     },
     "harga_harian": {
-      "baris": 180250,
+      "baris": 181825,
       "kolom": 12,
-      "ukuran_csv_mb": 22.89,
+      "ukuran_csv_mb": 23.1,
       "kunci": [
         "komoditas_id",
         "provinsi",
@@ -102,7 +102,7 @@
     "prakiraan": {
       "baris": 10500,
       "kolom": 13,
-      "ukuran_csv_mb": 1.44,
+      "ukuran_csv_mb": 1.45,
       "kunci": [
         "komoditas_id",
         "provinsi",
@@ -125,7 +125,7 @@
     "akurasi_model": {
       "baris": 10800,
       "kolom": 11,
-      "ukuran_csv_mb": 1.39,
+      "ukuran_csv_mb": 1.38,
       "kunci": [
         "komoditas_id",
         "provinsi",
@@ -167,9 +167,9 @@
       "sumber": "modelling.outlier_ambang"
     },
     "lonjakan_episode": {
-      "baris": 2605,
+      "baris": 2647,
       "kolom": 20,
-      "ukuran_csv_mb": 0.45,
+      "ukuran_csv_mb": 0.46,
       "kunci": [
         "komoditas_id",
         "provinsi",
@@ -244,9 +244,9 @@
       "sumber": "modelling.cluster_dendrogram"
     },
     "backtest": {
-      "baris": 83825,
+      "baris": 86975,
       "kolom": 12,
-      "ukuran_csv_mb": 11.61,
+      "ukuran_csv_mb": 12.04,
       "kunci": [
         "komoditas_id",
         "provinsi",

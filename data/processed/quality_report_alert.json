@@ -1,38 +1,38 @@
 {
-  "tanggal_asal_prakiraan": "2026-12-11",
-  "tanggal_status_lonjakan": "2026-12-11",
+  "tanggal_asal_prakiraan": "2026-12-24",
+  "tanggal_status_lonjakan": "2026-12-24",
   "hari_beruntun": 3,
   "jendela_lonjakan": "5_hari",
   "jumlah_seri": 175,
   "jumlah_status": {
-    "Normal": 146,
-    "Waspada": 27,
-    "Siaga": 2
+    "Normal": 120,
+    "Waspada": 55,
+    "Siaga": 0
   },
   "status_per_komoditas": {
     "cat_1": {
-      "normal": 25,
-      "waspada": 7,
-      "siaga": 2
+      "normal": 19,
+      "waspada": 15,
+      "siaga": 0
     },
     "cat_4": {
-      "normal": 20,
-      "waspada": 14,
+      "normal": 13,
+      "waspada": 21,
       "siaga": 0
     },
     "cat_5": {
-      "normal": 33,
-      "waspada": 1,
+      "normal": 30,
+      "waspada": 4,
       "siaga": 0
     },
     "cat_6": {
-      "normal": 29,
-      "waspada": 5,
+      "normal": 31,
+      "waspada": 3,
       "siaga": 0
     },
     "cat_7": {
-      "normal": 34,
-      "waspada": 0,
+      "normal": 24,
+      "waspada": 10,
       "siaga": 0
     }
   },
@@ -51,9 +51,9 @@
   },
   "peringatan": {
     "komoditas yang model terpilihnya tidak mengalahkan Naive (Siaga kurang dapat diandalkan)": 2,
-    "seri Siaga/Waspada dengan catatan kualitas data": 5,
-    "tidak ada seri Siaga sama sekali (prakiraan mungkin terlalu halus terhadap batas)": 0,
-    "lebih dari separuh provinsi Waspada/Siaga pada satu komoditas": 0,
-    "seri Waspada yang sudah >= 3 hari lonjakan beruntun": 6
+    "seri Siaga/Waspada dengan catatan kualitas data": 44,
+    "tidak ada seri Siaga sama sekali (prakiraan mungkin terlalu halus terhadap batas)": 1,
+    "lebih dari separuh provinsi Waspada/Siaga pada satu komoditas": 1,
+    "seri Waspada yang sudah >= 3 hari lonjakan beruntun": 3
   }
 }

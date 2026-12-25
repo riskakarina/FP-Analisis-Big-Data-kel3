@@ -1,6 +1,6 @@
 {
   "train_end": "2025-12-31",
-  "tanggal_terakhir": "2026-12-11",
+  "tanggal_terakhir": "2026-12-24",
   "pengali_iqr": 1.5,
   "batas_atas_tau_pct": {
     "cat_1": 0.769,
@@ -9,9 +9,9 @@
     "cat_6": 3.993,
     "cat_7": 25.97
   },
-  "jumlah_episode": 2605,
-  "jumlah_hari_lonjakan": 11218,
-  "seri_melonjak_terakhir": 14,
+  "jumlah_episode": 2647,
+  "jumlah_hari_lonjakan": 11412,
+  "seri_melonjak_terakhir": 6,
   "pemeriksaan_kritis": {
     "setiap komoditas punya batas atas > 0": true,
     "batas atas > Q3 (batas tidak berada di dalam kotak IQR)": true,
@@ -31,8 +31,8 @@
     "komoditas dengan porsi lonjakan uji > 2x porsi latih (batas mungkin usang)": 0,
     "komoditas dengan porsi lonjakan uji < 0,5x porsi latih (batas mungkin terlalu longgar)": 2,
     "episode dicurigai salah catat": 9,
-    "episode setelah harga beku panjang (kemungkinan harga 'mencair')": 105,
-    "seri yang sedang berlonjak pada tanggal terakhir": 14,
-    "seri dengan harga terakhir diimputasi atau beku": 55
+    "episode setelah harga beku panjang (kemungkinan harga 'mencair')": 108,
+    "seri yang sedang berlonjak pada tanggal terakhir": 6,
+    "seri dengan harga terakhir diimputasi atau beku": 150
   }
 }
